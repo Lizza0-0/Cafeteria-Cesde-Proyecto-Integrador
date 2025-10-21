@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soporte Técnico - Cafetería Cesde</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/soporte-responsive.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header con navegación -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="nav-logo">
+                <img src="Images/cafe cesde logo.jpg" alt="Cafetería Cesde" class="logo-img">
+                <span class="logo-text">Cafe Cesde</span>
+            </div>
+            <div class="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">🏠 Inicio</a></li>
+                    <li><a href="empleados.html" class="nav-link">👨‍💼 Empleados</a></li>
+                    <li><a href="soporte.html" class="nav-link active">🆘 Soporte</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header de la página -->
+        <section class="page-header">
+            <h1>
+                <span class="title-icon">🆘</span>
+                Información y Reporte
+            </h1>
+            <p>Utiliza este formulario para reportar incidencias o compartir información relevante.</p>
+        </section>
+
+        <div class="container">
+        <!-- Panel de estadísticas de soporte -->
+        <section class="stats-panel">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🎫</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="total-tickets">0</span>
+                            <span class="stat-label">Total Tickets</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔴</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="tickets-criticos">0</span>
+                            <span class="stat-label">Críticos</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📂</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="tickets-abiertos">0</span>
+                            <span class="stat-label">Abiertos</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Información de horarios -->
+
+
+        <!-- Formulario de soporte -->
+        <section class="soporte-section">
+            <div class="container">
+                <form id="soporte-form" class="soporte-form" novalidate>
+                    <div class="form-header">
+                        <h2 class="form-title">
+                            <span class="form-icon">🎧</span>
+                            Formulario de Información
+                        </h2>
+                    </div>
+
+                    <!-- Información del Empleado -->
+                    <fieldset class="form-section">
+                        <legend class="section-legend">
+                            <span class="legend-icon">👤</span>
+                            Información del Empleado
+                        </legend>
+                        
+
+                    </fieldset>
+
+                    <!-- Información del Problema -->
+                    <fieldset class="form-section">
+                        <legend class="section-legend">
+                            <span class="legend-icon">🔧</span>
+                            Información del Problema
+                        </legend>
+                        
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="tipo_problema" class="input-label required">Tipo de Problema:</label>
+                                <select id="tipo_problema" name="tipo_problema" class="input-field" required>
+                                    <option value="">--Seleccionar tipo--</option>
+                                    <option value="hardware">🖥️ Hardware (Equipos físicos)</option>
+                                    <option value="software">💻 Software (Programas/Apps)</option>
+                                    <option value="red">🌐 Conectividad/Red</option>
+                                    <option value="sistema_pos">💳 Sistema POS/Pagos</option>
+                                    <option value="impresora">🖨️ Impresoras</option>
+                                    <option value="otro">❓ Otro</option>
+                                </select>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="nivel_prioridad" class="input-label required">Nivel de Prioridad:</label>
+                                <select id="nivel_prioridad" name="nivel_prioridad" class="input-field" required>
+                                    <option value="">--Se calculará automáticamente--</option>
+                                    <option value="critica">🔴 CRÍTICA - Operación detenida</option>
+                                    <option value="alta">🟠 ALTA - Afecta productividad</option>
+                                    <option value="media">🟡 MEDIA - Molestia menor</option>
+                                    <option value="baja">🟢 BAJA - Mejora/Sugerencia</option>
+                                </select>
+                                <small class="input-help">La prioridad se calcula automáticamente según el impacto</small>
+                            </div>
+                        </div>
+                        
+                        <div class="input-group full-width">
+                            <label for="fecha_problema" class="input-label required">¿Cuándo ocurrió el problema?</label>
+                            <input type="datetime-local" id="fecha_problema" name="fecha_problema" 
+                                   class="input-field" required>
+                        </div>
+                        
+                        <div class="input-group full-width">
+                            <label for="descripcion_problema" class="input-label required">Descripción Detallada del Problema:</label>
+                            <textarea id="descripcion_problema" name="descripcion_problema" rows="5" 
+                                      class="input-field" 
+                                      placeholder="Describa paso a paso lo que estaba haciendo cuando ocurrió el problema, qué esperaba que pasara y qué pasó en realidad. Incluya mensajes de error si los hay." 
+                                      required></textarea>
+                            <small class="input-help">Mínimo 20 caracteres. Sea específico para una solución más rápida.</small>
+                        </div>
+                        
+                        <div class="input-group full-width">
+
+                        </div>
+                        
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="impacto_trabajo" class="input-label">¿Cómo afecta su trabajo?</label>
+                                <select id="impacto_trabajo" name="impacto_trabajo" class="input-field">
+                                    <option value="">--Seleccionar--</option>
+                                    <option value="total">🚫 No puedo trabajar</option>
+                                    <option value="parcial">⚠️ Trabajo con dificultades</option>
+                                    <option value="menor">😐 Molestia menor</option>
+                                    <option value="ninguno">✅ No afecta mi trabajo</option>
+                                </select>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="solucion_temporal" class="input-label">¿Ha encontrado alguna solución temporal?</label>
+                                <select id="solucion_temporal" name="solucion_temporal" class="input-field">
+                                    <option value="">--Seleccionar--</option>
+                                    <option value="si">✅ Sí, encontré una forma de trabajar</option>
+                                    <option value="parcial">🔄 Parcialmente</option>
+                                    <option value="no">❌ No, necesito ayuda urgente</option>
+                                </select>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Información de Contacto -->
+
+
+                    <!-- Archivos Adjuntos -->
+                    <fieldset class="form-section">
+                        <legend class="section-legend">
+                            <span class="legend-icon">📎</span>
+                            Archivos Adjuntos (Opcional)
+                        </legend>
+                        
+                        <div class="input-group full-width">
+                            <label for="archivo_adjunto" class="input-label">Adjuntar Archivos:</label>
+                            <input type="file" id="archivo_adjunto" name="archivo_adjunto" 
+                                   class="input-field" 
+                                   accept=".jpg,.jpeg,.png,.pdf,.doc,.docx,.txt" multiple>
+                            <small class="input-help">Capturas de pantalla de errores son muy útiles. Máximo 5MB por archivo.</small>
+                        </div>
+                        
+                        <div class="file-tips">
+                            <h4>💡 Formatos Permitidos:</h4>
+                            <div class="file-formats">
+                                <span class="format-tag">📷 JPG/PNG</span>
+                                <span class="format-tag">📄 PDF</span>
+                                <span class="format-tag">📝 DOC/DOCX</span>
+                                <span class="format-tag">📋 TXT</span>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Información Adicional -->
+                    <fieldset class="form-section">
+                        <legend class="section-legend">
+                            <span class="legend-icon">📝</span>
+                            Información Adicional
+                        </legend>
+                        
+                        <div class="input-group full-width">
+                            <label for="comentarios_adicionales" class="input-label">Comentarios Adicionales:</label>
+                            <textarea id="comentarios_adicionales" name="comentarios_adicionales" rows="3" 
+                                      class="input-field" 
+                                      placeholder="Cualquier información adicional que considere importante..."></textarea>
+                        </div>
+                        
+                        <div class="checkbox-section">
+
+                        </div>
+                    </fieldset>
+
+                    <!-- Proceso de atención -->
+
+
+                    <!-- Acciones del formulario -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            <span class="btn-icon">📨</span>
+                            Enviar Ticket de Soporte
+                        </button>
+                        <button type="reset" class="btn-secondary">
+                            <span class="btn-icon">🔄</span>
+                            Limpiar Formulario
+                        </button>
+                        <a href="index.html" class="btn-link">
+                            <span class="btn-icon">🏠</span>
+                            Volver al Inicio
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Base de Conocimientos -->
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Cafetería Cesde</h3>
+                <p>El mejor café para estudiantes y profesionales</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p>📞 Soporte: 3008694578</p>
+                <p>📧 Email: equipocesde25@gmail.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Horarios</h3>
+                <p>Lunes a Viernes: 7:00 AM - 8:00 PM</p>
+                <p>Sábados: 8:00 AM - 6:00 PM</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Equipo Cesde. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/soporte.js"></script>
+    <script>
+        // Scroll suave para enlaces internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Actualizar indicador de estado en tiempo real
+        function actualizarEstadoServicio() {
+            const ahora = new Date();
+            const hora = ahora.getHours();
+            const dia = ahora.getDay();
+            
+            const statusDot = document.querySelector('.status-dot');
+            const statusText = document.querySelector('.status-text');
+            
+            const esDiaLaboral = dia >= 1 && dia <= 6; // Lunes a sábado
+            const esHorarioAtencion = hora >= 7 && hora < 18;
+            
+            if (esDiaLaboral && esHorarioAtencion) {
+                statusDot.className = 'status-dot active';
+                statusText.textContent = 'Servicio disponible - Respuesta inmediata';
+            } else if (esDiaLaboral) {
+                statusDot.className = 'status-dot warning';
+                statusText.textContent = 'Fuera de horario - Respuesta al siguiente día laboral';
+            } else {
+                statusDot.className = 'status-dot inactive';
+                statusText.textContent = 'Fin de semana - Respuesta el lunes';
+            }
+        }
+        
+        // Actualizar estado cada minuto
+        actualizarEstadoServicio();
+        setInterval(actualizarEstadoServicio, 60000);
+    </script>
+    <script src="js/global.js"></script>
+</body>
+</html>

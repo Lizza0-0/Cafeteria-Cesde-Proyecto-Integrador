@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Compras - Cafetería Cesde</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/compra-responsive.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header con navegación -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="nav-logo">
+                <img src="Images/cafe cesde logo.jpg" alt="Cafetería Cesde" class="logo-img">
+                <span class="logo-text">Cafe Cesde</span>
+            </div>
+            
+            <div class="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">🏠 Inicio</a></li>
+                    <li><a href="empleados.html" class="nav-link">👨‍💼 Empleados</a></li>
+                    <li><a href="soporte.html" class="nav-link">🆘 Soporte</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <!-- Header de la página -->
+        <section class="page-header">
+            <h1>
+                <span class="title-icon">🛒</span>
+                Sistema de Compras
+            </h1>
+            <p>Selecciona productos, configura el pago y procesa la venta</p>
+        </section>
+
+        <div class="compra-container">
+
+        <div class="compra-layout">
+            <!-- Sección de productos -->
+            <div class="productos-section">
+                <div class="buscador-container">
+                    <input type="text" id="buscador-productos" placeholder="🔍 Buscar productos...">
+                </div>
+
+                <!-- Promociones activas -->
+                <div class="promociones-container">
+                    <h3>🎯 Promociones Activas</h3>
+                    <div id="promociones-activas">
+                        <!-- Las promociones se cargarán aquí dinámicamente -->
+                    </div>
+                </div>
+
+                <form id="compra-form">
+                    <div id="productos-container">
+                        <!-- Los productos se cargarán aquí dinámicamente -->
+                    </div>
+
+                    <fieldset>
+                        <legend>💳 Información de Pago</legend>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="metodo_pago">Método de pago:</label>
+                                <select name="metodo_pago" id="metodo_pago" required>
+                                    <option value="">--Seleccionar método--</option>
+                                    <option value="Efectivo">💵 Efectivo</option>
+                                    <option value="Tarjeta_Debito">💳 Tarjeta de Débito</option>
+                                    <option value="Tarjeta_Credito">💳 Tarjeta de Crédito</option>
+                                    <option value="Transferencia">🏦 Transferencia</option>
+                                    <option value="QR">📱 Código QR</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="descuento">Aplicar descuento:</label>
+                                <select name="descuento" id="descuento">
+                                    <option value="">Sin descuento</option>
+                                    <option value="estudiante">🎓 Descuento Estudiante (10%)</option>
+                                    <option value="profesor">👨‍🏫 Descuento Profesor (15%)</option>
+                                    <option value="empleado">👥 Descuento Empleado (20%)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>📝 Datos de la Transacción</legend>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="id_cliente">ID Cliente:</label>
+                                <input type="text" name="id_cliente" id="id_cliente" 
+                                       placeholder="Ej: CLI001" required>
+                                <div id="cliente-info"></div>
+                                <div id="cliente-lealtad-info"></div>
+                            </div>
+                            <div class="input-group">
+                                <label for="id_vendedor">ID Vendedor:</label>
+                                <input type="text" name="id_vendedor" id="id_vendedor" 
+                                       placeholder="Ej: VEN001" required>
+                            </div>
+                        </div>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="fecha_compra">Fecha:</label>
+                                <input type="date" name="fecha_compra" id="fecha_compra" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="numero_compra">Número de Compra:</label>
+                                <input type="text" name="numero_compra" id="numero_compra" 
+                                       placeholder="Se generará automáticamente" readonly>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="observaciones">Observaciones (opcional):</label>
+                            <textarea name="observaciones" id="observaciones" rows="3" 
+                                      placeholder="Notas especiales sobre el pedido..."></textarea>
+                        </div>
+                    </fieldset>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">🛒 Procesar Compra</button>
+                        <button type="button" class="btn-secondary">🔄 Limpiar Formulario</button>
+                        <a href="index.html" class="btn-link">🏠 Volver al Inicio</a>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Sidebar con resumen -->
+            <div class="sidebar">
+                <div id="resumen-compra">
+                    <p class="carrito-vacio">No hay productos seleccionados</p>
+                </div>
+
+                <div class="pago-section">
+                    <h4>💡 Información</h4>
+                    <ul style="list-style: none; padding: 0; font-size: 0.9em; color: #7b4f2a;">
+                        <li>✓ Productos con stock bajo aparecen marcados</li>
+                        <li>✓ Los precios incluyen impuestos</li>
+                        <li>✓ Descuentos aplicables según tipo de usuario</li>
+                        <li>✓ Cambio automático para pagos en efectivo</li>
+                    </ul>
+                </div>
+            </div>
+        </div> <!-- Cierra compra-container -->
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Cafetería Cesde</h3>
+                <p>El mejor café para estudiantes y profesionales</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p>📞 Soporte: 3008694578</p>
+                <p>📧 Email: equipocesde25@gmail.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Horarios</h3>
+                <p>Lunes a Viernes: 7:00 AM - 8:00 PM</p>
+                <p>Sábados: 8:00 AM - 6:00 PM</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Equipo Cesde. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Script del sistema de compras -->
+    <script src="js/compra.js"></script>
+    <script src="js/global.js"></script>
+</body>
+</html>

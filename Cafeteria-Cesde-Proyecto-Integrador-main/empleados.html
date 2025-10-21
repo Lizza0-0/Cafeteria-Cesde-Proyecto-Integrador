@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Empleados - Cafetería Cesde</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/empleados-responsive.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header con navegación -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="nav-logo">
+                <img src="Images/cafe cesde logo.jpg" alt="Cafetería Cesde" class="logo-img">
+                <span class="logo-text">Cafe Cesde</span>
+            </div>
+            
+            <div class="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">🏠 Inicio</a></li>
+                    <li><a href="empleados.html" class="nav-link active">👨‍💼 Empleados</a></li>
+                    <li><a href="soporte.html" class="nav-link">🆘 Soporte</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <section class="page-header">
+            <h1><span class="title-icon">👨‍💼</span> Gestión de Empleados</h1>
+            <p>Sistema completo de administración de personal y recursos humanos</p>
+        </section>
+
+        <div class="empleados-container">
+        <div class="empleados-nav">
+            <button class="nav-btn active" onclick="mostrarSeccion('registro')">📝 Registrar Empleado</button>
+            <button class="nav-btn" onclick="mostrarSeccion('lista')">📋 Lista de Empleados</button>
+        </div>
+
+
+
+        <div class="empleados-sections">
+            <!-- Sección: Registro de Empleados -->
+            <div id="seccion-registro" class="section-card">
+                <h2 class="section-title">📝 Registrar Nuevo Empleado</h2>
+                <form id="form-empleado">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="emp-nombres">Nombres:</label>
+                            <input type="text" id="emp-nombres" name="nombres" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="emp-apellidos">Apellidos:</label>
+                            <input type="text" id="emp-apellidos" name="apellidos" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="emp-documento">Número de Documento:</label>
+                            <input type="text" id="emp-documento" name="documento" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="emp-email">Email:</label>
+                            <input type="email" id="emp-email" name="email" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="emp-telefono">Teléfono:</label>
+                            <input type="tel" id="emp-telefono" name="telefono" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="emp-fecha-nacimiento">Fecha de Nacimiento:</label>
+                            <input type="date" id="emp-fecha-nacimiento" name="fechaNacimiento" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="emp-cargo">Cargo:</label>
+                            <select id="emp-cargo" name="cargo" required>
+                                <option value="">Seleccionar cargo</option>
+                                <option value="administrador">Administrador</option>
+                                <option value="empleado">Empleado</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="emp-fecha-ingreso">Fecha de Ingreso:</label>
+                            <input type="date" id="emp-fecha-ingreso" name="fechaIngreso" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="emp-estado">Estado:</label>
+                            <select id="emp-estado" name="estado" required>
+                                <option value="activo">Activo</option>
+                                <option value="inactivo">Inactivo</option>
+                                <option value="vacaciones">En Vacaciones</option>
+                                <option value="licencia">En Licencia</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-primary">💾 Guardar Empleado</button>
+                        <button type="reset" class="btn btn-secondary">🔄 Limpiar Formulario</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Sección: Lista de Empleados -->
+            <div id="seccion-lista" class="section-card" style="display: none;">
+                <h2 class="section-title">📋 Lista de Empleados</h2>
+                <div class="busqueda-empleados">
+                    <input type="text" id="buscar-empleado" placeholder="🔍 Buscar empleado por nombre, documento o cargo...">
+                </div>
+                <div id="lista-empleados" class="empleados-lista">
+                    <!-- Los empleados se cargarán aquí dinámicamente -->
+                </div>
+            </div>
+
+
+
+
+
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Cafetería Cesde</h3>
+                <p>El mejor café para estudiantes y profesionales</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p>📞 Soporte: 3008694578</p>
+                <p>📧 Email: equipocesde25@gmail.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Horarios</h3>
+                <p>Lunes a Viernes: 7:00 AM - 8:00 PM</p>
+                <p>Sábados: 8:00 AM - 6:00 PM</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Equipo Cesde. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="js/empleados.js"></script>
+    <script src="js/global.js"></script>
+</body>
+</html>

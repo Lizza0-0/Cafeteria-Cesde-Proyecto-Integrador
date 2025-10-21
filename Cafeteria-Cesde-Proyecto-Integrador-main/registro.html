@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Clientes - Cafetería Cesde</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/registro-responsive.css">
+    <link rel="stylesheet" href="css/modal-detalle.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header con navegación -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="nav-logo">
+                <img src="Images/cafe cesde logo.jpg" alt="Cafetería Cesde" class="logo-img">
+                <span class="logo-text">Cafe Cesde</span>
+            </div>
+            
+            <div class="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">🏠 Inicio</a></li>
+                    <li><a href="empleados.html" class="nav-link">👨‍💼 Empleados</a></li>
+                    <li><a href="soporte.html" class="nav-link">🆘 Soporte</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header de la página -->
+        <section class="page-header">
+            <h1>
+                <span class="title-icon">📝</span>
+                Registro de Clientes
+            </h1>
+            <p>Únete a nuestra comunidad y disfruta de beneficios exclusivos</p>
+        </section>
+
+        <div class="container">
+        <!-- Panel de Búsqueda de Clientes -->
+        <section class="panel-busqueda">
+            <div class="busqueda-header">
+                <h3>🔍 Buscar Cliente Existente</h3>
+                <button id="btn-toggle-busqueda" class="btn btn-secondary">
+                    👁️ Mostrar/Ocultar Búsqueda
+                </button>
+            </div>
+            <div id="busqueda-container" class="busqueda-container" style="display: none;">
+                <div class="busqueda-formulario">
+                    <div class="input-group">
+                        <input type="text" id="buscar-cliente" placeholder="Buscar por nombre, documento o email...">
+                        <button id="btn-buscar" class="btn btn-primary">🔍 Buscar</button>
+                    </div>
+                </div>
+                <div id="resultados-busqueda" class="resultados-busqueda">
+                    <!-- Los resultados aparecerán aquí -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Panel de estadísticas -->
+        <section class="stats-panel">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="total-clientes">0</span>
+                            <span class="stat-label">Total Clientes</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎓</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="clientes-estudiantes">0</span>
+                            <span class="stat-label">Estudiantes</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👨‍🏫</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="clientes-profesores">0</span>
+                            <span class="stat-label">Profesores</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🏢</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="clientes-empleados">0</span>
+                            <span class="stat-label">Empleados</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formulario de registro -->
+        <section class="registro-section">
+            <div class="container">
+                <form id="registro-clientes" class="registro-form" novalidate>
+
+
+                    <div class="form-header">
+                        <h2 class="form-title">
+                            <span class="form-icon">👤</span>
+                            Registro de Nuevos Clientes
+                        </h2>
+                        <p class="form-description">Complete el formulario para obtener su cuenta de cliente</p>
+                    </div>
+
+                    <!-- Información Personal -->
+                    <div class="form-section">
+                        <div class="input-group full-width">
+                            <label for="id_cliente" class="input-label">ID del Cliente:</label>
+                            <input type="text" id="id_cliente" name="id_cliente" 
+                                   class="input-field" placeholder="Se generará automáticamente (Ej: CLI001)" readonly>
+                            <small class="input-help">Este ID se generará automáticamente al completar el registro</small>
+                        </div>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="nombres" class="input-label required">Nombres:</label>
+                                <input type="text" id="nombres" name="nombres" 
+                                       class="input-field" placeholder="Nombres completos" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="apellidos" class="input-label required">Apellidos:</label>
+                                <input type="text" id="apellidos" name="apellidos" 
+                                       class="input-field" placeholder="Apellidos completos" required>
+                            </div>
+                        </div>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="tipo_documento" class="input-label required">Tipo de Documento:</label>
+                                <select id="tipo_documento" name="tipo_documento" class="input-field" required>
+                                    <option value="">--Seleccionar--</option>
+                                    <option value="CC">Cédula de Ciudadanía</option>
+                                    <option value="TI">Tarjeta de Identidad</option>
+                                    <option value="CE">Cédula de Extranjería</option>
+                                    <option value="PP">Pasaporte</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="numero_documento" class="input-label required">Número de Documento:</label>
+                                <input type="text" id="numero_documento" name="numero_documento" 
+                                       class="input-field" placeholder="Sin puntos ni espacios" required>
+                            </div>
+                        </div>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="fecha_nacimiento" class="input-label required">Fecha de Nacimiento:</label>
+                                <input type="date" id="fecha_nacimiento" name="fecha_nacimiento" 
+                                       class="input-field" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="genero" class="input-label required">Género:</label>
+                                <select id="genero" name="genero" class="input-field" required>
+                                    <option value="">--Seleccionar--</option>
+                                    <option value="M">Masculino</option>
+                                    <option value="F">Femenino</option>
+                                    <option value="O">Otro</option>
+                                    <option value="N">Prefiero no decir</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Configuración de Beneficios -->
+                    <div class="form-section">
+                        <div class="benefits-section">
+                            <h4 class="benefits-title">🎯 Descuentos Aplicables:</h4>
+                            <div class="checkbox-grid">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="descuentos[]" value="estudiante">
+                                    <span class="checkmark">✓</span>
+                                    <div class="checkbox-content">
+                                        <strong>🎓 Descuento Estudiante (10%)</strong>
+                                        <small>Válido con carnet estudiantil</small>
+                                    </div>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="descuentos[]" value="profesor">
+                                    <span class="checkmark">✓</span>
+                                    <div class="checkbox-content">
+                                        <strong>👨‍🏫 Descuento Profesor (15%)</strong>
+                                        <small>Válido para docentes activos</small>
+                                    </div>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="descuentos[]" value="empleado">
+                                    <span class="checkmark">✓</span>
+                                    <div class="checkbox-content">
+                                        <strong>👥 Descuento Empleado (20%)</strong>
+                                        <small>Válido para personal administrativo</small>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Eliminado: términos y condiciones -->
+
+                    <!-- Acciones del formulario -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            <span class="btn-icon">✅</span>
+                            Registrar Cliente
+                        </button>
+                        <button type="button" id="btn-cancelar-edicion" class="btn-warning" style="display: none;">
+                            <span class="btn-icon">❌</span>
+                            Cancelar Edición
+                        </button>
+                        <button type="reset" class="btn-secondary">
+                            <span class="btn-icon">🔄</span>
+                            Limpiar Formulario
+                        </button>
+                        <a href="index.html" class="btn-link">
+                            <span class="btn-icon">🏠</span>
+                            Volver al Inicio
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Acciones rápidas -->
+        <section class="quick-actions">
+            <div class="container">
+                <h3 class="section-title">
+                    <span class="title-icon">⚡</span>
+                    ¿Ya tienes cuenta?
+                </h3>
+                <div class="actions-grid">
+                    <a href="compra.html" class="action-card">
+                        <div class="action-icon">🛒</div>
+                        <div class="action-content">
+                            <h4>Realizar Compra</h4>
+                            <p>Ve directamente al sistema de compras</p>
+                        </div>
+                    </a>
+                    
+                    <a href="productos.html" class="action-card">
+                        <div class="action-icon">🍽️</div>
+                        <div class="action-content">
+                            <h4>Ver Productos</h4>
+                            <p>Explora nuestro catálogo completo</p>
+                        </div>
+                    </a>
+                    
+                    <a href="soporte.html" class="action-card">
+                        <div class="action-icon">🆘</div>
+                        <div class="action-content">
+                            <h4>Soporte Técnico</h4>
+                            <p>¿Necesitas ayuda? Contáctanos</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Cafetería Cesde</h3>
+                <p>El mejor café para estudiantes y profesionales</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p>📧 info@cafecesde.com</p>
+                <p>📱 +57 300 123 4567</p>
+            </div>
+            <div class="footer-section">
+                <h3>Horarios</h3>
+                <p>Lunes a Viernes: 7:00 AM - 8:00 PM</p>
+                <p>Sábados: 8:00 AM - 6:00 PM</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Equipo Cesde. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/registro.js"></script>
+    <script>
+        // Navegación móvil
+        document.getElementById('nav-toggle').addEventListener('click', function() {
+            const navMenu = document.getElementById('nav-menu');
+            navMenu.classList.toggle('active');
+        });
+
+        // Cerrar menú al hacer clic en un enlace (móvil)
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('nav-menu').classList.remove('active');
+            });
+        });
+
+        // Scroll suave para enlaces internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+    <script src="js/global.js"></script>
+</body>
+</html>
