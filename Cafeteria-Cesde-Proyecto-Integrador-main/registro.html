@@ -117,19 +117,19 @@
                     <div class="form-section">
                         <div class="input-group full-width">
                             <label for="id_cliente" class="input-label">ID del Cliente:</label>
-                            <input type="text" id="id_cliente" name="id_cliente" 
+                            <input type="text" id="id_cliente" name="id_cliente"
                                    class="input-field" placeholder="Se generará automáticamente (Ej: CLI001)" readonly>
                             <small class="input-help">Este ID se generará automáticamente al completar el registro</small>
                         </div>
                         <div class="input-row">
                             <div class="input-group">
                                 <label for="nombres" class="input-label required">Nombres:</label>
-                                <input type="text" id="nombres" name="nombres" 
+                                <input type="text" id="nombres" name="nombres"
                                        class="input-field" placeholder="Nombres completos" required>
                             </div>
                             <div class="input-group">
                                 <label for="apellidos" class="input-label required">Apellidos:</label>
-                                <input type="text" id="apellidos" name="apellidos" 
+                                <input type="text" id="apellidos" name="apellidos"
                                        class="input-field" placeholder="Apellidos completos" required>
                             </div>
                         </div>
@@ -146,14 +146,14 @@
                             </div>
                             <div class="input-group">
                                 <label for="numero_documento" class="input-label required">Número de Documento:</label>
-                                <input type="text" id="numero_documento" name="numero_documento" 
+                                <input type="text" id="numero_documento" name="numero_documento"
                                        class="input-field" placeholder="Sin puntos ni espacios" required>
                             </div>
                         </div>
                         <div class="input-row">
                             <div class="input-group">
                                 <label for="fecha_nacimiento" class="input-label required">Fecha de Nacimiento:</label>
-                                <input type="date" id="fecha_nacimiento" name="fecha_nacimiento" 
+                                <input type="date" id="fecha_nacimiento" name="fecha_nacimiento"
                                        class="input-field" required>
                             </div>
                             <div class="input-group">
@@ -167,7 +167,36 @@
                                 </select>
                             </div>
                         </div>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="correo_electronico" class="input-label required">Correo Electrónico:</label>
+                                <input type="email" id="correo_electronico" name="correo_electronico"
+                                       class="input-field" placeholder="ejemplo@correo.com" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="telefono_principal" class="input-label required">Teléfono Principal:</label>
+                                <input type="tel" id="telefono_principal" name="telefono_principal"
+                                       class="input-field" placeholder="3001234567" required>
+                            </div>
+                        </div>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="telefono_secundario" class="input-label">Teléfono Secundario:</label>
+                                <input type="tel" id="telefono_secundario" name="telefono_secundario"
+                                       class="input-field" placeholder="Opcional">
+                            </div>
+                            <div class="input-group">
+                                <label for="rol_institucion" class="input-label required">Rol en Institución:</label>
+                                <select id="rol_institucion" name="rol_institucion" class="input-field" required>
+                                    <option value="">--Seleccionar--</option>
+                                    <option value="estudiante">Estudiante</option>
+                                    <option value="profesor">Profesor</option>
+                                    <option value="administrativo">Administrativo</option>
+                                </select>
+                            </div>
+                        </div>
                     </div>
+
 
                     <!-- Configuración de Beneficios -->
                     <div class="form-section">
@@ -232,8 +261,8 @@
         <section class="quick-actions">
             <div class="container">
                 <h3 class="section-title">
-                    <span class="title-icon">⚡</span>
-                    ¿Ya tienes cuenta?
+                    <!-- Emoji ⚡ eliminado -->
+                    <!-- Eliminado: ¿Ya tienes cuenta? y emoji -->
                 </h3>
                 <div class="actions-grid">
                     <a href="compra.html" class="action-card">

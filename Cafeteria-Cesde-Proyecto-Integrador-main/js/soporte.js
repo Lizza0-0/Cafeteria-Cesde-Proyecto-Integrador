@@ -10,9 +10,74 @@ class Ticket {
 }
 
 class GestorSoporte {
+    conectarFormulario() {
+        const form = document.getElementById('soporte-form');
+        if (form) {
+            form.addEventListener('submit', (e) => this.manejarEnvioFormulario(e));
+        }
+    }
+    init() {
+    this.inicializarUI();
+    this.inicializarAutocompletadoEmpleado();
+    this.cargarBaseConocimientos();
+    this.configurarActualizacionesAutomaticas();
+    this.conectarFormulario();
+    }
+    inicializarAutocompletadoEmpleado() {
+        const idInput = document.getElementById('id_empleado');
+        const nombreInput = document.getElementById('nombre_empleado');
+        const emailInput = document.getElementById('email_empleado');
+        const telefonoInput = document.getElementById('telefono_empleado');
+        // Obtener empleados guardados
+        const empleados = JSON.parse(localStorage.getItem(this.claves.empleados) || '[]');
+
+        function autocompletar(campo, valor) {
+            if (!valor) return;
+            let emp = null;
+            if (campo === 'id') {
+                emp = empleados.find(e => e.id === valor);
+            } else if (campo === 'nombre') {
+                emp = empleados.find(e => e.nombre === valor);
+            }
+            if (emp) {
+                if (emailInput) emailInput.value = emp.email || '';
+                if (telefonoInput) telefonoInput.value = emp.telefono || '';
+            }
+        }
+
+        if (idInput) {
+            idInput.addEventListener('input', e => autocompletar('id', e.target.value));
+        }
+        if (nombreInput) {
+            nombreInput.addEventListener('input', e => autocompletar('nombre', e.target.value));
+        }
+    }
     constructor() {
-        // Cargar tickets de ejemplo desde localStorage o usar vacío
-        this.tickets = JSON.parse(localStorage.getItem('tickets')) || [];
+        // Claves para localStorage
+        this.claves = {
+            tickets: 'tickets',
+            empleados: 'empleados_soporte',
+            conocimientos: 'conocimientos_soporte',
+            estadisticas: 'estadisticas_soporte',
+            configuracion: 'config_soporte'
+        };
+
+        // Inicializar Map de tickets activos
+        this.ticketsActivos = new Map();
+        const ticketsGuardados = JSON.parse(localStorage.getItem(this.claves.tickets) || '[]');
+        ticketsGuardados.forEach(ticket => {
+            this.ticketsActivos.set(ticket.id, ticket);
+        });
+
+        // Inicializar Map de empleados registrados
+        this.empleadosRegistrados = new Map();
+        const empleadosGuardados = JSON.parse(localStorage.getItem(this.claves.empleados) || '[]');
+        empleadosGuardados.forEach(empleado => {
+            this.empleadosRegistrados.set(empleado.id, empleado);
+        });
+
+        // Inicializar contador de tickets
+        this.contadorTickets = ticketsGuardados.length;
     }
 
     // Crear un nuevo ticket
@@ -171,7 +236,6 @@ class GestorSoporte {
         const camposRequeridos = [
             { id: 'id_empleado', nombre: 'ID del Empleado' },
             { id: 'nombre_empleado', nombre: 'Nombre del Empleado' },
-            { id: 'cargo_empleado', nombre: 'Cargo' },
             { id: 'tipo_problema', nombre: 'Tipo de Problema' },
             { id: 'nivel_prioridad', nombre: 'Nivel de Prioridad' },
             { id: 'descripcion_problema', nombre: 'Descripción del Problema' },
@@ -235,6 +299,7 @@ class GestorSoporte {
      * Crear nuevo ticket de soporte
      */
     async crearTicket(datos) {
+            console.log('Datos recibidos del formulario:', datos);
         try {
             const ahora = new Date();
             this.contadorTickets++;
@@ -242,13 +307,10 @@ class GestorSoporte {
             const ticket = {
                 id: `TKT-${Date.now()}`,
                 numero_ticket: this.contadorTickets.toString().padStart(4, '0'),
-                
                 // Información del empleado
                 empleado: {
                     id: datos.id_empleado,
                     nombre: datos.nombre_empleado,
-                    cargo: datos.cargo_empleado,
-                    turno: datos.turno_empleado,
                     email: datos.email_empleado,
                     telefono: datos.telefono_empleado
                 },
@@ -309,17 +371,19 @@ class GestorSoporte {
             // Guardar ticket
             this.ticketsActivos.set(ticket.id, ticket);
             this.guardarTickets();
-            
+
             // Registrar empleado si es nuevo
             this.registrarEmpleado(ticket.empleado);
-            
-            // Actualizar estadísticas
+
+            // Actualizar estadísticas detalladas
             this.actualizarEstadisticasTicket(ticket);
-            
+            // Actualizar estadísticas generales (total tickets, abiertos, etc)
+            this.actualizarEstadisticas();
+
             console.log(`🎫 Ticket ${ticket.numero_ticket} creado exitosamente`);
-            
+
             return ticket;
-            
+
         } catch (error) {
             console.error('❌ Error creando ticket:', error);
             throw error;
@@ -560,6 +624,8 @@ class GestorSoporte {
         const proximoNumero = this.empleadosRegistrados.size + 1;
         const idSugerido = `EMP${proximoNumero.toString().padStart(3, '0')}`;
         
+    // Inicializar autocompletado de empleado
+    this.inicializarAutocompletadoEmpleado();
         const campoId = document.getElementById('id_empleado');
         if (campoId) {
             campoId.placeholder = `Ej: ${idSugerido}`;
@@ -1358,7 +1424,7 @@ equipocesde25@gmail.com
 // ================================================
 
 // Crear instancia global del sistema
-window.sistemasoporte = new SistemaSoporte();
+window.sistemasoporte = new GestorSoporte();
 
 // Inicializar cuando el DOM esté listo
 if (document.readyState === 'loading') {

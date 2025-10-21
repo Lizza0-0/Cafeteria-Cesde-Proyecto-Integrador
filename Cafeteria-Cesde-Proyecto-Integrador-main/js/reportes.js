@@ -407,16 +407,11 @@ class GestorReportes {
     generarReporteVentas() {
         const fechaInicio = document.getElementById('fecha-inicio-ventas').value;
         const fechaFin = document.getElementById('fecha-fin-ventas').value;
-        const vendedorFiltro = document.getElementById('vendedor-filtro').value;
-        
+        // Eliminado filtro de vendedor
         let ventasFiltradas = this.ventas.filter(venta => {
             const fechaVenta = venta.fechaFormateada;
             return fechaVenta >= fechaInicio && fechaVenta <= fechaFin;
         });
-
-        if (vendedorFiltro) {
-            ventasFiltradas = ventasFiltradas.filter(v => v.vendedor === vendedorFiltro);
-        }
 
         const container = document.getElementById('resultado-ventas');
         
@@ -453,7 +448,6 @@ class GestorReportes {
                         <th>Fecha</th>
                         <th>Número Venta</th>
                         <th>Cliente</th>
-                        <th>Vendedor</th>
                         <th>Items</th>
                         <th>Subtotal</th>
                         <th>Descuento</th>
@@ -467,9 +461,8 @@ class GestorReportes {
                             <td>${new Date(venta.fecha).toLocaleDateString()}</td>
                             <td>${venta.id}</td>
                             <td>${venta.cliente || venta.idCliente || 'N/A'}</td>
-                            <td>${venta.vendedor}</td>
                             <td>${venta.items?.length || 0}</td>
-                            <td>$${venta.subtotal.toLocaleString('es-CO')}</td>
+                            <td>$${venta.subtotal?.toLocaleString('es-CO') || '0'}</td>
                             <td>$${(venta.descuentoMonto || 0).toLocaleString('es-CO')}</td>
                             <td><strong>$${venta.total.toLocaleString('es-CO')}</strong></td>
                             <td>${venta.metodoPago}</td>

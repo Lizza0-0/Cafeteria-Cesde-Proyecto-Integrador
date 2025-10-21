@@ -134,16 +134,9 @@
                             </select>
                         </div>
 
-                        <div class="filter-group">
-                            <label class="filter-checkbox">
-                                <input type="checkbox" id="filtro-disponible">
-                                <span class="checkmark">✅</span>
-                                Solo disponibles
-                            </label>
-                        </div>
 
                         <div class="filter-actions">
-                            <button class="btn-limpiar-filtros" onclick="window.sistemaProductos.limpiarFiltros()">
+                            <button class="btn-limpiar-filtros" onclick="window.gestorProductos.limpiarFiltros()">
                                 🔄 Limpiar Filtros
                             </button>
                         </div>
@@ -220,55 +213,21 @@
                 <div class="form-row">
                     <div class="form-group">
                         <label for="producto-precio">Precio (COP) *</label>
-                        <input type="number" id="producto-precio" name="precio" required 
+                        <input type="number" id="producto-precio" name="precio" required
                                min="100" step="50" placeholder="Ej: 3500">
                     </div>
-                    
+
                     <div class="form-group">
-                        <label for="producto-tiempo">Tiempo de Preparación</label>
-                        <input type="text" id="producto-tiempo" name="tiempo_preparacion" 
-                               placeholder="Ej: 5 min">
+                        <label for="producto-imagen">URL de la Imagen</label>
+                        <input type="url" id="producto-imagen" name="imagen"
+                               placeholder="https://ejemplo.com/imagen.jpg">
                     </div>
                 </div>
-                
+
                 <div class="form-group">
                     <label for="producto-descripcion">Descripción</label>
                     <textarea id="producto-descripcion" name="descripcion" rows="3"
                               placeholder="Describe el producto, sus ingredientes principales, etc."></textarea>
-                </div>
-                
-                <div class="form-group">
-                    <label for="producto-imagen">URL de la Imagen</label>
-                    <input type="url" id="producto-imagen" name="imagen" 
-                           placeholder="https://ejemplo.com/imagen.jpg">
-                </div>
-                
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="producto-calorias">Calorías (aproximadas)</label>
-                        <input type="number" id="producto-calorias" name="calorias" 
-                               min="0" placeholder="Ej: 250">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="producto-disponible">Estado</label>
-                        <select id="producto-disponible" name="disponible">
-                            <option value="true">Disponible</option>
-                            <option value="false">No disponible</option>
-                        </select>
-                    </div>
-                </div>
-                
-                <div class="form-group">
-                    <label for="producto-ingredientes">Ingredientes (separados por comas)</label>
-                    <input type="text" id="producto-ingredientes" name="ingredientes" 
-                           placeholder="Ej: Café molido, Leche, Azúcar">
-                </div>
-                
-                <div class="form-group">
-                    <label for="producto-alergenos">Alérgenos (separados por comas)</label>
-                    <input type="text" id="producto-alergenos" name="alergenos" 
-                           placeholder="Ej: Gluten, Lactosa">
                 </div>
                 
                 <div class="form-actions">
@@ -353,6 +312,27 @@
         </div>
     </div>
 
+    <!-- Modal Gestionar Categorías -->
+    <div id="modal-categorias" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🗂️ Gestionar Categorías</h3>
+                <button class="modal-close" id="btn-cerrar-categorias">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="categorias-container">
+                    <div class="agregar-categoria">
+                        <input type="text" id="nueva-categoria" placeholder="Nueva categoría" class="input-categoria">
+                        <button id="btn-agregar-categoria" class="btn-primary">➕ Agregar</button>
+                    </div>
+                    <div class="lista-categorias" id="lista-categorias-modal">
+                        <!-- Las categorías se cargarán aquí dinámicamente -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer class="footer">
         <div class="footer-content">
@@ -390,6 +370,23 @@
             <button class="modal-close" id="btn-cerrar-carrito">×</button>
         </div>
         <div class="modal-body">
+            <div style="margin-bottom:1rem;padding:1rem;border-bottom:1px solid #eee;">
+                <h4 style="margin:0 0 1rem 0;color:#8B4513;">👤 Información del Cliente</h4>
+                <div style="display:flex;gap:10px;margin-bottom:1rem;">
+                    <input type="text" id="buscar-cliente-venta" placeholder="Buscar cliente por ID o nombre" style="flex:1;padding:8px;border:1px solid #ccc;border-radius:4px;">
+                    <button id="btn-buscar-cliente-venta" class="btn-secondary" style="padding:8px 16px;">🔍 Buscar</button>
+                </div>
+                <div id="info-cliente-venta" style="margin-bottom:1rem;padding:8px;background:#f8f9fa;border-radius:4px;min-height:20px;"></div>
+                <div id="acciones-cliente-venta" style="margin-bottom:1rem;"></div>
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <label for="metodo-pago" style="font-weight:bold;color:#8B4513;">Método de Pago:</label>
+                    <select id="metodo-pago" style="padding:6px 12px;border-radius:6px;border:1px solid #ccc;background:#f8f9fa;font-size:1rem;color:#333;outline:none;transition:border-color 0.2s;">
+                        <option value="Efectivo">💵 Efectivo</option>
+                        <option value="Tarjeta">💳 Tarjeta</option>
+                        <option value="Transferencia">🏦 Transferencia</option>
+                    </select>
+                </div>
+            </div>
             <div id="carrito-lista">
                 <!-- Productos seleccionados se muestran aquí -->
             </div>
@@ -397,15 +394,7 @@
                 <span id="carrito-total" style="font-weight:bold;font-size:1.2rem;">Total: $0</span>
             </div>
             <div style="margin-top:1rem;text-align:right;">
-                <div style="display:inline-flex;align-items:center;gap:10px;">
-                    <label for="metodo-pago" style="font-weight:bold;color:#8B4513;">Método de Pago:</label>
-                    <select id="metodo-pago" style="padding:6px 12px;border-radius:6px;border:1px solid #ccc;background:#f8f9fa;font-size:1rem;color:#333;outline:none;transition:border-color 0.2s;">
-                        <option value="Efectivo">💵 Efectivo</option>
-                        <option value="Tarjeta">💳 Tarjeta</option>
-                        <option value="Transferencia">🏦 Transferencia</option>
-                    </select>
-                    <button class="btn-primary" id="btn-procesar-venta" style="padding:8px 18px;font-size:1rem;border-radius:6px;background:#8B4513;color:#fff;border:none;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.08);transition:background 0.2s;">Procesar Venta</button>
-                </div>
+                <button class="btn-primary" id="btn-procesar-venta" style="padding:8px 18px;font-size:1rem;border-radius:6px;background:#8B4513;color:#fff;border:none;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.08);transition:background 0.2s;">Procesar Venta</button>
             </div>
         </div>
     </div>

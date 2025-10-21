@@ -1,4 +1,3 @@
-
 // Clase base para una persona
 class Persona {
     constructor(nombres, apellidos, documento) {
@@ -21,22 +20,72 @@ class Empleado extends Persona {
 // Gestor de empleados
 class GestorEmpleados {
     constructor() {
-        this.empleados = [];
+        this.empleados = this.cargarEmpleados();
     }
     agregarEmpleado(empleado) {
         this.empleados.push(empleado);
+        this.guardarEmpleados();
+        this.renderListaEmpleados();
     }
-    mostrarEmpleados() {
-        this.empleados.forEach(emp => {
-            console.log(emp);
-        });
+    guardarEmpleados() {
+        localStorage.setItem('empleados_cafeteria', JSON.stringify(this.empleados));
+    }
+    cargarEmpleados() {
+        const data = localStorage.getItem('empleados_cafeteria');
+        return data ? JSON.parse(data) : [];
+    }
+    renderListaEmpleados() {
+        const lista = document.getElementById('lista-empleados');
+        if (!lista) return;
+        if (this.empleados.length === 0) {
+            lista.innerHTML = '<p class="no-empleados">No hay empleados registrados.</p>';
+            return;
+        }
+        lista.innerHTML = this.empleados.map(emp => `
+            <div class="empleado-card">
+                <h3>${emp.nombres} ${emp.apellidos}</h3>
+                <p><strong>Documento:</strong> ${emp.documento}</p>
+                <p><strong>Cargo:</strong> ${emp.cargo}</p>
+            </div>
+        `).join('');
     }
 }
 
 // Inicialización didáctica
 const gestorEmpleados = new GestorEmpleados();
-gestorEmpleados.agregarEmpleado(new Empleado('Juan', 'Pérez', '123', 'Cajero'));
-gestorEmpleados.agregarEmpleado(new Empleado('Ana', 'Gómez', '456', 'Barista'));
-gestorEmpleados.mostrarEmpleados();
+gestorEmpleados.renderListaEmpleados();
 
-    
+// Conectar el formulario de registro
+const form = document.getElementById('form-empleado');
+if (form) {
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const nombres = document.getElementById('emp-nombres').value.trim();
+        const apellidos = document.getElementById('emp-apellidos').value.trim();
+        const documento = document.getElementById('emp-documento').value.trim();
+        const cargo = document.getElementById('emp-cargo').value.trim();
+        if (nombres && apellidos && documento && cargo) {
+            gestorEmpleados.agregarEmpleado(new Empleado(nombres, apellidos, documento, cargo));
+            form.reset();
+        }
+    });
+}
+
+function mostrarSeccion(seccion) {
+    const registro = document.getElementById('seccion-registro');
+    const lista = document.getElementById('seccion-lista');
+    const btns = document.querySelectorAll('.nav-btn');
+    if (seccion === 'registro') {
+        registro.style.display = 'block';
+        lista.style.display = 'none';
+        btns[0].classList.add('active');
+        btns[1].classList.remove('active');
+    } else {
+        registro.style.display = 'none';
+        lista.style.display = 'block';
+        btns[0].classList.remove('active');
+        btns[1].classList.add('active');
+        gestorEmpleados.renderListaEmpleados();
+    }
+}
+

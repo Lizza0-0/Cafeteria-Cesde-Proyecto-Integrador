@@ -17,6 +17,7 @@ class SistemaRegistro {
         this.generarIdCliente();
         this.actualizarEstadisticas();
         this.configurarBusqueda();
+        this.verificarClienteAEditar();
     }
 
     cargarClientes() {
@@ -483,7 +484,7 @@ class SistemaRegistro {
         const btnSubmit = document.querySelector('button[type="submit"]');
         const btnCancelar = document.getElementById('btn-cancelar-edicion');
         
-        if (titulo) titulo.textContent = '✏️ Editando Cliente';
+    if (titulo) titulo.textContent = '📝 Registro de Cliente';
         if (btnSubmit) btnSubmit.innerHTML = '<span class="btn-icon">💾</span> Actualizar Cliente';
         if (btnCancelar) {
             btnCancelar.style.display = 'inline-flex';
@@ -499,7 +500,7 @@ class SistemaRegistro {
             });
         }
         
-        this.mostrarMensaje(`✏️ Editando cliente: ${cliente.nombres} ${cliente.apellidos}`, 'info');
+    // Mensaje flotante eliminado para evitar bloqueo visual
     }
 
     llenarFormularioEdicion(cliente) {
@@ -555,8 +556,7 @@ class SistemaRegistro {
         }
 
         // Manejar checkboxes de términos
-        const terminosCheckbox = document.getElementById('acepta_terminos');
-        if (terminosCheckbox) terminosCheckbox.checked = cliente.acepta_terminos || false;
+    // Ya no hay checkbox de términos
 
         const comunicacionesCheckbox = document.getElementById('acepta_comunicaciones');
         if (comunicacionesCheckbox) comunicacionesCheckbox.checked = cliente.acepta_comunicaciones || false;
@@ -668,30 +668,12 @@ class SistemaRegistro {
     }
 
     manejarCambioRol(rol) {
-        // Ocultar todos los campos condicionales
-        const camposEstudiante = document.getElementById('campos-estudiante');
-        const camposProfesor = document.getElementById('campos-profesor');
-
-        if (camposEstudiante) camposEstudiante.style.display = 'none';
-        if (camposProfesor) camposProfesor.style.display = 'none';
-
-        // Limpiar validaciones requeridas
-        this.limpiarValidacionesCondicionales();
-
-        // Mostrar campos según el rol seleccionado
+        // Ya no hay campos condicionales, solo marcar descuento automático según rol
         switch (rol) {
             case 'estudiante':
-                if (camposEstudiante) {
-                    camposEstudiante.style.display = 'block';
-                    this.activarValidacionesEstudiante();
-                }
                 this.marcarDescuentoAutomatico('estudiante');
                 break;
             case 'profesor':
-                if (camposProfesor) {
-                    camposProfesor.style.display = 'block';
-                    this.activarValidacionesProfesor();
-                }
                 this.marcarDescuentoAutomatico('profesor');
                 break;
             case 'administrativo':
@@ -984,8 +966,7 @@ class SistemaRegistro {
         // Limpiar formulario
         this.limpiarFormulario();
         this.generarIdCliente();
-        
-        this.mostrarMensaje('Edición cancelada', 'info');
+        // this.mostrarMensaje('Edición cancelada', 'info'); // Mensaje eliminado
     }
 
     async validarFormularioCompleto() {
@@ -1002,12 +983,7 @@ class SistemaRegistro {
             }
         });
 
-        // Validar términos y condiciones
-        const aceptaTerminos = document.querySelector('input[name="acepta_terminos"]');
-        if (!aceptaTerminos || !aceptaTerminos.checked) {
-            this.mostrarMensaje('Debe aceptar los términos y condiciones', 'error');
-            esValido = false;
-        }
+        // Ya no se valida términos y condiciones
 
         // Validar formato de correo
         const correo = document.getElementById('correo_electronico').value;
@@ -1053,7 +1029,7 @@ class SistemaRegistro {
             tipo_vinculacion: formData.get('tipo_vinculacion') || null,
             descuentos: formData.getAll('descuentos[]'),
             notificaciones: formData.getAll('notificaciones[]'),
-            acepta_terminos: formData.get('acepta_terminos') === 'on',
+            // Términos y condiciones eliminado
             acepta_comunicaciones: formData.get('acepta_comunicaciones') === 'on',
             fecha_registro: new Date().toISOString(),
             estado: 'activo',
@@ -1090,7 +1066,7 @@ class SistemaRegistro {
     mostrarExitoRegistro(cliente) {
         const modalExito = this.crearModalExito(cliente);
         document.body.appendChild(modalExito);
-        modalExito.classList.add('show');
+        // modalExito.classList.add('show'); // No se agrega clase show ni overlay
     }
 
     crearModalExito(cliente) {
@@ -1110,7 +1086,6 @@ class SistemaRegistro {
                     <h3>✅ ¡Registro Exitoso!</h3>
                     <button class="btn-cerrar-modal">✕</button>
                 </div>
-                
                 <div class="modal-body">
                     <div class="cliente-info">
                         <h4>Bienvenido/a, ${cliente.nombres} ${cliente.apellidos}</h4>
@@ -1119,7 +1094,6 @@ class SistemaRegistro {
                         <p><strong>Rol:</strong> ${this.obtenerNombreRol(cliente.rol_institucion)}</p>
                         <p><strong>Descuentos aplicables:</strong> ${descuentosTexto}</p>
                     </div>
-                    
                     <div class="siguiente-pasos">
                         <h5>📋 Próximos pasos:</h5>
                         <ul>
@@ -1129,7 +1103,6 @@ class SistemaRegistro {
                             <li>¡Disfrute de nuestros productos!</li>
                         </ul>
                     </div>
-                    
                     <div class="acciones-modal">
                         <button class="btn-primary" onclick="this.closest('.modal-exito-registro').remove()">
                             🏠 Entendido
@@ -1140,15 +1113,12 @@ class SistemaRegistro {
                     </div>
                 </div>
             </div>
-            <div class="modal-overlay active"></div>
         `;
 
         // Eventos del modal
         const btnCerrar = modal.querySelector('.btn-cerrar-modal');
-        const overlay = modal.querySelector('.modal-overlay');
 
         btnCerrar.addEventListener('click', () => modal.remove());
-        overlay.addEventListener('click', () => modal.remove());
 
         return modal;
     }
@@ -1420,6 +1390,27 @@ class SistemaRegistro {
         };
 
         return Math.max(...cliente.descuentos.map(d => porcentajes[d] || 0));
+    }
+
+    // Verificar si hay un cliente para editar desde localStorage
+    verificarClienteAEditar() {
+        const clienteId = localStorage.getItem('cliente_a_editar');
+        if (clienteId) {
+            // Limpiar el localStorage para evitar ediciones accidentales
+            localStorage.removeItem('cliente_a_editar');
+            // Iniciar edición del cliente
+            this.editarCliente(clienteId);
+        }
+    }
+
+    // Método para actualizar cliente (usado por productos.js)
+    actualizarCliente(idCliente, datosCliente) {
+        if (this.clientes[idCliente]) {
+            this.clientes[idCliente] = { ...this.clientes[idCliente], ...datosCliente };
+            this.guardarClientes();
+            return true;
+        }
+        return false;
     }
 }
 
