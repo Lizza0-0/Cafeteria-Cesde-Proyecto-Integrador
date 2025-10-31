@@ -19,9 +19,11 @@ class GestorSoporte {
     init() {
     this.inicializarUI();
     this.inicializarAutocompletadoEmpleado();
-    this.cargarBaseConocimientos();
+    // this.cargarBaseConocimientos(); // Comentado porque la función no existe
     this.configurarActualizacionesAutomaticas();
     this.conectarFormulario();
+    // Actualizar estadísticas al cargar la página
+    this.actualizarEstadisticas();
     }
     inicializarAutocompletadoEmpleado() {
         const idInput = document.getElementById('id_empleado');
@@ -80,14 +82,7 @@ class GestorSoporte {
         this.contadorTickets = ticketsGuardados.length;
     }
 
-    // Crear un nuevo ticket
-    crearTicket(descripcion) {
-        const id = this.tickets.length + 1;
-        const ticket = new Ticket(id, descripcion, 'abierto');
-        this.tickets.push(ticket);
-        this.guardarTickets();
-        return ticket;
-    }
+    // ...existing code...
 
     configurarPrioridadAutomatica() {
         const campos = ['tipo_problema', 'impacto_trabajo', 'solucion_temporal'];
@@ -132,48 +127,14 @@ class GestorSoporte {
         this.configurarTooltips();
         
         // Mostrar información de horarios de atención
-        this.mostrarHorariosAtencion();
+        // this.mostrarHorariosAtencion(); // Comentado porque la función no existe
         
         console.log('🎨 UI inicializada');
     }
     
-    /**
-     * Cargar base de conocimientos
-     */
-    cargarBaseConocimientos() {
-        const baseConocimientos = {
-            hardware: [
-                "Reiniciar el equipo y verificar conexiones",
-                "Verificar estado de cables y conexiones",
-                "Comprobar indicadores LED del equipo"
-            ],
-            software: [
-                "Cerrar y volver a abrir la aplicación",
-                "Verificar actualizaciones disponibles", 
-                "Reiniciar en modo seguro si es necesario"
-            ],
-            red: [
-                "Verificar conexión WiFi o ethernet",
-                "Reiniciar router/modem",
-                "Probar conectividad con otros dispositivos"
-            ],
-            sistema_pos: [
-                "Verificar conexión a internet",
-                "Comprobar estado de la impresora de tickets",
-                "Reiniciar terminal de pagos"
-            ],
-            impresora: [
-                "Verificar nivel de papel y tinta",
-                "Comprobar que no hay atascos",
-                "Reinstalar controladores si es necesario"
-            ]
-        };
-        
-        localStorage.setItem(this.claves.conocimientos, JSON.stringify(baseConocimientos));
-        this.baseConocimientos = baseConocimientos;
-    }
     
     /**
+     * 
      * Configurar actualizaciones automáticas
      */
     configurarActualizacionesAutomaticas() {
@@ -437,35 +398,7 @@ class GestorSoporte {
         return 'baja';
     }
     
-    /**
-     * Calcular tiempo estimado de resolución
-     */
-    calcularTiempoResolucion(prioridad) {
-        const tiempos = {
-            critica: new Date(Date.now() + 15 * 60 * 1000), // 15 minutos
-            alta: new Date(Date.now() + 60 * 60 * 1000),    // 1 hora
-            media: new Date(Date.now() + 4 * 60 * 60 * 1000), // 4 horas
-            baja: new Date(Date.now() + 24 * 60 * 60 * 1000)  // 24 horas
-        };
-        
-        return tiempos[prioridad] || tiempos.baja;
-    }
     
-    /**
-     * Asignar técnico automáticamente según el tipo de problema
-     */
-    asignarTecnicoAutomatico(tipoProblema) {
-        const asignaciones = {
-            hardware: 'Carlos Mendez (Hardware)',
-            software: 'Ana García (Software)',
-            red: 'Luis Rodriguez (Redes)',
-            sistema_pos: 'María López (Sistemas)',
-            impresora: 'Jorge Ruiz (Hardware)',
-            otro: 'Equipo General'
-        };
-        
-        return asignaciones[tipoProblema] || 'Equipo General';
-    }
     
     /**
      * Validar campo individual
@@ -541,23 +474,7 @@ class GestorSoporte {
         }
     }
     
-    /**
-     * Mostrar sugerencias de problemas comunes
-     */
-    mostrarSugerenciasComunes() {
-        const sugerencias = [
-            "La computadora no enciende",
-            "El sistema de POS no responde",
-            "No hay conexión a internet",
-            "La impresora no imprime tickets",
-            "El programa se cierra inesperadamente",
-            "Pantalla en negro o con rayas",
-            "El mouse/teclado no funciona",
-            "Mensajes de error al iniciar programa"
-        ];
-        
-        this.mostrarSugerenciasEmergentes(sugerencias);
-    }
+
     
     /**
      * Calcular prioridad automática basada en selecciones
@@ -652,29 +569,7 @@ class GestorSoporte {
         });
     }
     
-    /**
-     * Mostrar horarios de atención
-     */
-    mostrarHorariosAtencion() {
-        const ahora = new Date();
-        const horaActual = ahora.getHours();
-        const diaActual = ahora.getDay(); // 0 = domingo
-        
-        const esDiaLaboral = diaActual >= 1 && diaActual <= 6; // lunes a sábado
-        const esHorarioAtencion = horaActual >= 7 && horaActual < 18;
-        
-        let mensaje = '';
-        if (esDiaLaboral && esHorarioAtencion) {
-            mensaje = '🟢 Estamos en horario de atención. Respuesta inmediata.';
-        } else if (esDiaLaboral) {
-            mensaje = '🟡 Fuera de horario. Respuesta el siguiente día laboral.';
-        } else {
-            mensaje = '🔴 Fin de semana. Respuesta el lunes.';
-        }
-        
-        this.mostrarNotificacionSistema(mensaje);
-    }
-    
+
     /**
      * Verificar tickets pendientes
      */
@@ -843,82 +738,6 @@ class GestorSoporte {
         localStorage.setItem('cesde_estadisticas_detalladas', JSON.stringify(estadisticasDetalladas));
     }
     
-    /**
-     * Enviar notificaciones
-     */
-    async enviarNotificaciones(ticket) {
-        try {
-            // Notificación por email (simulada)
-            await this.enviarNotificacionEmail(ticket);
-            
-            // Notificación por WhatsApp (simulada)
-            if (ticket.contacto.metodo_preferido === 'whatsapp') {
-                await this.enviarNotificacionWhatsApp(ticket);
-            }
-            
-            // Notificar al supervisor si se solicitó
-            if (ticket.configuracion.notificar_supervisor) {
-                await this.notificarSupervisor(ticket);
-            }
-            
-            console.log(`📧 Notificaciones enviadas para ticket ${ticket.numero_ticket}`);
-            
-        } catch (error) {
-            console.error('❌ Error enviando notificaciones:', error);
-        }
-    }
-    
-    /**
-     * Enviar notificación por email (simulada)
-     */
-    async enviarNotificacionEmail(ticket) {
-        // En un entorno real, aquí se integraría con un servicio de email
-        const datosEmail = {
-            destinatario: ticket.empleado.email,
-            asunto: `[Soporte Cesde] Ticket #${ticket.numero_ticket} - ${ticket.problema.tipo}`,
-            cuerpo: this.generarCuerpoEmailTicket(ticket),
-            prioridad: ticket.problema.prioridad
-        };
-        
-        console.log('📧 Email de confirmación preparado:', datosEmail);
-        
-        // Simular envío
-        return new Promise(resolve => setTimeout(resolve, 1000));
-    }
-    
-    /**
-     * Generar cuerpo del email
-     */
-    generarCuerpoEmailTicket(ticket) {
-        return `
-Estimado/a ${ticket.empleado.nombre},
-
-Su ticket de soporte ha sido creado exitosamente.
-
-INFORMACIÓN DEL TICKET:
-- Número: #${ticket.numero_ticket}
-- Tipo de problema: ${ticket.problema.tipo}
-- Prioridad: ${ticket.problema.prioridad.toUpperCase()}
-- Asignado a: ${ticket.metadata.asignado_a}
-- Tiempo estimado de resolución: ${this.formatearFecha(ticket.metadata.tiempo_estimado_resolucion)}
-
-DESCRIPCIÓN:
-${ticket.problema.descripcion}
-
-PRÓXIMOS PASOS:
-1. Recibirá una llamada/mensaje del técnico asignado
-2. Se programará la revisión según la prioridad
-3. Le informaremos sobre el progreso de la solución
-
-Para seguimiento del ticket, conserve este número: #${ticket.numero_ticket}
-
-Gracias por contactar al soporte técnico de Cafetería Cesde.
-
-Equipo de Soporte Técnico
-equipocesde25@gmail.com
-3008694578
-        `;
-    }
     
     /**
      * Mostrar confirmación de ticket creado
@@ -1145,31 +964,7 @@ equipocesde25@gmail.com
         this.mostrarInfoTemporal(info);
     }
     
-    /**
-     * Mostrar sugerencias emergentes
-     */
-    mostrarSugerenciasEmergentes(sugerencias) {
-        const contenedor = document.createElement('div');
-        contenedor.className = 'sugerencias-emergentes';
-        contenedor.innerHTML = `
-            <div class="sugerencias-header">
-                <h4>💡 Problemas comunes:</h4>
-                <button class="cerrar-sugerencias">×</button>
-            </div>
-            <div class="sugerencias-lista">
-                ${sugerencias.map(s => `<div class="sugerencia-item" onclick="this.seleccionarSugerencia('${s}')">${s}</div>`).join('')}
-            </div>
-        `;
-        
-        document.body.appendChild(contenedor);
-        
-        // Auto-cerrar después de 10 segundos
-        setTimeout(() => {
-            if (contenedor.parentNode) {
-                contenedor.remove();
-            }
-        }, 10000);
-    }
+
     
     /**
      * Mostrar explicación de prioridad

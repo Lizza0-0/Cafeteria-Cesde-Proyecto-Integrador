@@ -541,68 +541,7 @@ class SistemaFacturacion {
         
 
 
-        // if (factura) {
-        //     //console.log('✅ FACTURA ENCONTRADA:', factura);
 
-        //     // RENDERIZAR FACTURA CON DEBUGGING
-        //     this.renderizarFactura(factura);
-
-        //     // FORZAR VISIBILIDAD
-        //     const container = document.getElementById('factura-content');
-        //     const listaContainer = document.getElementById('lista-facturas');
-
-        //     //console.log('📦 Container factura-content encontrado:', !!container);
-        //     //console.log('📦 Container lista-facturas encontrado:', !!listaContainer);
-
-        //     if (container) {
-        //         container.style.display = 'block';
-        //         container.style.visibility = 'visible';
-        //         container.style.opacity = '1';
-        //         //console.log('🎨 Estilos forzados en factura-content');
-        //     }
-
-        //     this.mostrarInfo(`Factura ${factura.numero} encontrada`);
-        // } else {
-        //     // Buscar cliente en el registro de clientes
-        //     const clientes = JSON.parse(localStorage.getItem('clientes_cafeteria.json') || '{}');
-        //     let clienteEncontrado = Object.values(clientes).find(c =>
-        //         c.clienteID === termino ||
-        //         c.nombres.toLowerCase().includes(termino.toLowerCase()) ||
-        //         c.apellidos.toLowerCase().includes(termino.toLowerCase()) ||
-        //         `${c.nombres} ${c.apellidos}`.toLowerCase().includes(termino.toLowerCase())
-        //     );
-
-        //     if (clienteEncontrado) {
-        //         //console.log('Cliente encontrado:', clienteEncontrado);
-
-        //         // Buscar facturas asociadas al cliente
-        //         const facturasCliente = this.facturas.filter(f =>
-        //             f.cliente && f.cliente.id === clienteEncontrado.clienteID
-        //         );
-
-        //         if (facturasCliente.length > 0) {
-        //             // Mostrar lista de facturas del cliente
-        //             this.mostrarFacturasCliente(clienteEncontrado, facturasCliente);
-        //             this.mostrarInfo(`Se encontraron ${facturasCliente.length} factura(s) para el cliente ${clienteEncontrado.nombres} ${clienteEncontrado.apellidos}`);
-        //         } else {
-        //             // Mostrar mensaje de cliente encontrado pero sin facturas
-        //             this.mostrarClienteSinFacturas(clienteEncontrado);
-        //             this.mostrarInfo(`Cliente encontrado: ${clienteEncontrado.nombres} ${clienteEncontrado.apellidos} (ID: ${clienteEncontrado.clienteID}), pero no tiene facturas registradas`);
-        //         }
-        //     } else {
-        //         // Si no encuentra factura directa ni cliente, buscar venta y generar factura
-        //         //console.log('No se encontró factura ni cliente, buscando venta...');
-        //         const venta = this.ventas.find(v => v.idCliente === termino || v.id === termino);
-
-        //         if (venta) {
-        //             //console.log('Venta encontrada, generando factura:', venta);
-        //             this.generarFacturaDesdeVenta(venta.id);
-        //             this.mostrarInfo(`Factura generada para la venta del cliente ${termino}`);
-        //         } else {
-        //             this.mostrarError('No se encontró factura, cliente ni venta para el criterio de búsqueda: ' + termino);
-        //         }
-        //     }
-        // }
     }
 
     actualizarEstadisticas() {
@@ -677,7 +616,8 @@ class SistemaFacturacion {
         alert('Info: ' + mensaje);
     }
 
-    // Método para debugging
+    // Método para debugging (comentado)
+    /*
     debug_mostrarDatos() {
         //console.log('=== DEBUG FACTURACIÓN ===');
         //console.log('Facturas:', this.facturas);
@@ -685,6 +625,7 @@ class SistemaFacturacion {
         //console.log('Clientes registro:', JSON.parse(localStorage.getItem('clientes_cafeteria.json')));
         //console.log('========================');
     }
+    */
 
     // Mostrar lista de facturas de un cliente específico
     mostrarFacturasCliente(cliente, facturas) {
@@ -756,15 +697,13 @@ class SistemaFacturacion {
 document.addEventListener('DOMContentLoaded', () => {
     if (document.getElementById('factura-content') || document.getElementById('lista-facturas')) {
         window.sistemaFacturacion = new SistemaFacturacion();
-        
-        // Agregar función de debug global
-        window.debugFacturacion = () => {
-            window.sistemaFacturacion.debug_mostrarDatos();
-        };
+        // window.debugFacturacion = () => {
+        //     window.sistemaFacturacion.debug_mostrarDatos();
+        // };
     }
 });
 
 // Exportar para uso en otros módulos
-if (typeof module !== 'undefined' && module.exports) {
-    module.exports = SistemaFacturacion;
-}
+// if (typeof module !== 'undefined' && module.exports) {
+//     module.exports = SistemaFacturacion;
+// }
