@@ -4,6 +4,27 @@
  */
 
 // ===== SISTEMA DE NAVEGACIÓN =====
+
+if(!localStorage.getItem('empleados_cafeteria.json')){
+    const empleados_iniciales = [];
+    localStorage.setItem('empleados_cafeteria.json',JSON.stringify(empleados_iniciales));
+} 
+
+if(!localStorage.getItem('clientes_cafeteria.json')){
+    const clientes_iniciales = [];
+    localStorage.setItem('clientes_cafeteria.json',JSON.stringify(clientes_iniciales));
+} 
+
+if(!localStorage.getItem('productos_cafeteria.json')){
+    const productos_iniciales = [];
+    localStorage.setItem('productos_cafeteria.json',JSON.stringify(productos_iniciales));
+} 
+
+if(!localStorage.getItem('productos_categorias_cafeteria.json')){
+    const productos_categorias_iniciales = [];
+    localStorage.setItem('productos_categorias_cafeteria.json',JSON.stringify(productos_categorias_iniciales));
+} 
+
 class SistemaNavegacion {
     constructor() {
         this.initNavegacion();

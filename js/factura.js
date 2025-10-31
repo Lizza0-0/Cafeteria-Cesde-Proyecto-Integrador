@@ -5,8 +5,8 @@
 
 class SistemaFacturacion {
     constructor() {
-        this.facturas = JSON.parse(localStorage.getItem('facturas')) || [];
-        this.ventas = JSON.parse(localStorage.getItem('ventas')) || [];
+        this.facturas = JSON.parse(localStorage.getItem('facturas.json')) || [];
+        this.ventas = JSON.parse(localStorage.getItem('ventas.json')) || [];
         this.configuracion = this.initConfiguracion();
         this.init();
     }
@@ -75,10 +75,12 @@ class SistemaFacturacion {
 
     cargarFacturaActual() {
         // Verificar si hay productos en el carrito guardados para facturar
-        const ventaData = JSON.parse(localStorage.getItem('venta_actual') || '{}');
+        const ventaData = JSON.parse(localStorage.getItem('venta_actual.json') || '{}');
         const productosVenta = ventaData.productos || [];
         const metodoPago = ventaData.metodoPago || 'Efectivo';
+        const efectivoRecibido = ventaData.efectivoPago || 0.0;
         const clienteId = ventaData.cliente;
+        
         if (productosVenta.length > 0) {
             // Obtener datos del cliente seleccionado
             const clienteData = clienteId ? this.obtenerDatosCliente(clienteId) : { nombre: 'Cliente General', documento: 'No especificado', email: '', telefono: '', direccion: '' };
@@ -96,6 +98,14 @@ class SistemaFacturacion {
 
             // Crear una factura didáctica con los productos seleccionados
             const numeroFactura = this.generarNumeroFactura();
+            let descuentoValor = (subtotal*clienteId.descuentoAplicable)
+            const descuentoCliente = clienteId.descuentoAplicable*100
+            let cambio = 0
+            descuentoValor = Math.round(descuentoValor / 50) * 50;
+            const total_factura = subtotal - descuentoValor
+            if (metodoPago==='Efectivo'){
+                cambio = efectivoRecibido-total_factura
+            }
             const factura = {
                 id: numeroFactura,
                 numero: numeroFactura,
@@ -106,24 +116,27 @@ class SistemaFacturacion {
                 cliente: clienteData,
                 items: items,
                 subtotal: subtotal,
-                descuento: 0,
-                total: subtotal,
+                descuento_cliente:descuentoCliente,
+                descuento: descuentoValor,
+                total: total_factura,
                 metodoPago,
-                montoRecibido: subtotal,
-                cambio: 0,
+                montoRecibido: efectivoRecibido,
+                cambio:  cambio,
                 observaciones: '',
                 estado: 'generada'
             };
+            console.log(factura);
             this.renderizarFactura(factura);
             this.guardarFactura(factura); // Guardar la factura generada
-            localStorage.removeItem('venta_actual');
+            localStorage.removeItem('venta_actual.json');
+            
         } else {
             this.mostrarFacturaVacia();
         }
     }
 
     generarFacturaDesdeVenta(ventaId) {
-        console.log('Generando factura desde venta:', ventaId);
+        //console.log('Generando factura desde venta:', ventaId);
         const venta = this.ventas.find(v => v.id === ventaId);
         
         if (!venta) {
@@ -132,9 +145,9 @@ class SistemaFacturacion {
             return;
         }
 
-        console.log('Venta encontrada:', venta);
+        //console.log('Venta encontrada:', venta);
         const factura = this.crearFactura(venta);
-        console.log('Factura creada:', factura);
+        //console.log('Factura creada:', factura);
         this.renderizarFactura(factura);
         this.guardarFactura(factura);
     }
@@ -169,29 +182,29 @@ class SistemaFacturacion {
     }
 
     obtenerDatosCliente(idCliente) {
-        console.log('Buscando datos de cliente con ID:', idCliente);
+        //console.log('Buscando datos de cliente con ID:', idCliente);
         
         // Buscar en el sistema de registro
-        const clientesRegistro = JSON.parse(localStorage.getItem('clientes_cafeteria')) || {};
-        console.log('Clientes en registro:', clientesRegistro);
+        const clientesRegistro = JSON.parse(localStorage.getItem('clientes_cafeteria.json')) || {};
+        //console.log('Clientes en registro:', clientesRegistro);
         
         // Buscar cliente en el sistema de registro
-        let cliente = Object.values(clientesRegistro).find(c => c.id_cliente === idCliente);
-        console.log('Cliente encontrado en registro:', cliente);
+        let cliente = Object.values(clientesRegistro).find(c => c.clienteID === idCliente.clienteID);
+        //console.log('Cliente encontrado en registro:', cliente);
         
-        if (cliente && cliente.id_cliente) {
+        if (cliente && cliente.clienteID) {
             return {
-                id: cliente.id_cliente,
+                id: cliente.clienteID,
                 nombre: `${cliente.nombres} ${cliente.apellidos}`,
-                documento: `${cliente.tipo_documento} ${cliente.numero_documento}`,
-                email: cliente.correo_electronico,
-                telefono: cliente.telefono_principal,
-                direccion: cliente.direccion || 'No especificada'
+                documento: `${cliente.tipoDocumento} ${cliente.numDocumento}`,
+                email: cliente.correoElectronico,
+                telefono: cliente.telefono,
+                desucentoAplicable:cliente.descuentoAplicable
             };
         }
         
         // Si no se encuentra, crear un cliente genérico
-        console.log('Cliente no encontrado, creando genérico para ID:', idCliente);
+        //console.log('Cliente no encontrado, creando genérico para ID:', idCliente);
         return {
             id: idCliente,
             nombre: 'Cliente General',
@@ -211,7 +224,7 @@ class SistemaFacturacion {
     }
 
     renderizarFactura(factura) {
-        console.log('Renderizando factura:', factura);
+        //console.log('Renderizando factura:', factura);
         const container = document.getElementById('factura-content');
         
         if (!container) {
@@ -227,10 +240,10 @@ class SistemaFacturacion {
     }
 
     generarHTMLFactura(factura) {
-        console.log('Generando HTML para factura:', factura);
-        console.log('Cliente en factura:', factura.cliente);
-        console.log('Items en factura:', factura.items);
-        console.log('Configuración empresa:', this.configuracion.empresa);
+        //console.log('Generando HTML para factura:', factura);
+        //console.log('Cliente en factura:', factura.cliente);
+        //console.log('Items en factura:', factura.items);
+        //console.log('Configuración empresa:', this.configuracion.empresa);
         
         // Verificar que todos los datos estén presentes
         if (!factura.cliente) {
@@ -320,7 +333,7 @@ class SistemaFacturacion {
                 <div class="totales-factura">
                     <div class="totales-detalle">
                         <p><strong>Subtotal:</strong> $${factura.subtotal.toLocaleString('es-CO')}</p>
-                        ${factura.descuento > 0 ? `<p><strong>Descuento:</strong> -$${factura.descuento.toLocaleString('es-CO')}</p>` : ''}
+                        ${factura.descuento > 0 ? `<p><strong>Descuento ${factura.descuento_cliente}%:</strong> -$${factura.descuento.toLocaleString('es-CO')}</p>` : ''}
                         <p class="total-final"><strong>TOTAL:</strong> $${factura.total.toLocaleString('es-CO')}</p>
                     </div>
                 </div>
@@ -328,8 +341,11 @@ class SistemaFacturacion {
                 <div class="pago-info">
                     <h3>💳 Información de Pago</h3>
                     <p><strong>Método de Pago:</strong> ${factura.metodoPago}</p>
-                    <p><strong>Monto Recibido:</strong> $${factura.montoRecibido.toLocaleString('es-CO')}</p>
-                    <p><strong>Cambio:</strong> $${factura.cambio.toLocaleString('es-CO')}</p>
+                    
+                    ${factura.metodoPago === 'Efectivo' ? `
+                        <p><strong>Monto Recibido:</strong> $${factura.montoRecibido.toLocaleString('es-CO')}</p>
+                        <p><strong>Cambio:</strong> $${factura.cambio.toLocaleString('es-CO')}</p>
+                    ` : ''}
                     ${factura.observaciones ? `<p><strong>Observaciones:</strong> ${factura.observaciones}</p>` : ''}
                 </div>
 
@@ -353,7 +369,7 @@ class SistemaFacturacion {
                     <p>Seleccione una factura existente o genere una nueva desde el sistema de compras.</p>
                     <div class="acciones-vacio">
                         <a href="productos.html" class="btn-primary">🛒 Ir a Compras</a>
-                        <button onclick="location.reload()" class="btn-secondary">🔄 Actualizar</button>
+                        
                     </div>
                 </div>
             </div>
@@ -404,24 +420,24 @@ class SistemaFacturacion {
             this.facturas.push(factura);
         }
         
-        localStorage.setItem('facturas', JSON.stringify(this.facturas));
+        localStorage.setItem('facturas.json', JSON.stringify(this.facturas));
         this.renderizarListaFacturas();
         this.actualizarEstadisticas();
     }
 
     cargarFactura(facturaId) {
-        console.log('Cargando factura con ID:', facturaId);
-        console.log('Facturas disponibles:', this.facturas);
+        //console.log('Cargando factura con ID:', facturaId);
+        //console.log('Facturas disponibles:', this.facturas);
         
         const factura = this.facturas.find(f => f.id === facturaId);
         
         if (!factura) {
-            console.log('Factura no encontrada con ID:', facturaId);
+            //console.log('Factura no encontrada con ID:', facturaId);
             this.mostrarError('Factura no encontrada');
             return;
         }
         
-        console.log('Factura encontrada:', factura);
+        //console.log('Factura encontrada:', factura);
         this.renderizarFactura(factura);
     }
 
@@ -433,12 +449,15 @@ class SistemaFacturacion {
             return;
         }
 
-        console.log('Buscando facturas con término:', termino);
-        console.log('Facturas disponibles:', this.facturas);
-        console.log('Ventas disponibles:', this.ventas);
+        //console.log('Buscando facturas con término:', termino);
+        //console.log('Facturas disponibles:', this.facturas);
+        //console.log('Ventas disponibles:', this.ventas);
 
         // Buscar por múltiples criterios
-        let factura = this.facturas.find(f => {
+        
+        
+                
+        let factura = this.facturas.filter(f => {
             // Buscar por número de factura
             if (f.numero && f.numero.toLowerCase().includes(termino.toLowerCase())) {
                 return true;
@@ -462,72 +481,128 @@ class SistemaFacturacion {
                     return true;
                 }
             }
+            
 
             return false;
         });
+        
+        const modalFacturas = document.getElementById('modal-facturas-disponibles')
+        modalFacturas.innerHTML = ''
+        modalFacturas.style.display = 'flex' 
 
-        if (factura) {
-            console.log('✅ FACTURA ENCONTRADA:', factura);
+        if (factura.length==0){
+            const div = document.createElement('div');
+            const mensajeNoFact = document.createElement('span')
+            mensajeNoFact.textContent = 'No hay facturas'
+            const cancelarSeleccionarFacturaBoton = document.createElement('button')
+            cancelarSeleccionarFacturaBoton.textContent = 'Cancelar'   
+            modalFacturas.appendChild(mensajeNoFact)
+            modalFacturas.appendChild(cancelarSeleccionarFacturaBoton)
+            cancelarSeleccionarFacturaBoton.addEventListener('click',() =>{
+                modalFacturas.style.display = 'none'
+            })
 
-            // RENDERIZAR FACTURA CON DEBUGGING
-            this.renderizarFactura(factura);
-
-            // FORZAR VISIBILIDAD
-            const container = document.getElementById('factura-content');
-            const listaContainer = document.getElementById('lista-facturas');
-
-            console.log('📦 Container factura-content encontrado:', !!container);
-            console.log('📦 Container lista-facturas encontrado:', !!listaContainer);
-
-            if (container) {
-                container.style.display = 'block';
-                container.style.visibility = 'visible';
-                container.style.opacity = '1';
-                console.log('🎨 Estilos forzados en factura-content');
-            }
-
-            this.mostrarInfo(`Factura ${factura.numero} encontrada`);
-        } else {
-            // Buscar cliente en el registro de clientes
-            const clientes = JSON.parse(localStorage.getItem('clientes_cafeteria') || '{}');
-            let clienteEncontrado = Object.values(clientes).find(c =>
-                c.id_cliente === termino ||
-                c.nombres.toLowerCase().includes(termino.toLowerCase()) ||
-                c.apellidos.toLowerCase().includes(termino.toLowerCase()) ||
-                `${c.nombres} ${c.apellidos}`.toLowerCase().includes(termino.toLowerCase())
-            );
-
-            if (clienteEncontrado) {
-                console.log('Cliente encontrado:', clienteEncontrado);
-
-                // Buscar facturas asociadas al cliente
-                const facturasCliente = this.facturas.filter(f =>
-                    f.cliente && f.cliente.id === clienteEncontrado.id_cliente
-                );
-
-                if (facturasCliente.length > 0) {
-                    // Mostrar lista de facturas del cliente
-                    this.mostrarFacturasCliente(clienteEncontrado, facturasCliente);
-                    this.mostrarInfo(`Se encontraron ${facturasCliente.length} factura(s) para el cliente ${clienteEncontrado.nombres} ${clienteEncontrado.apellidos}`);
-                } else {
-                    // Mostrar mensaje de cliente encontrado pero sin facturas
-                    this.mostrarClienteSinFacturas(clienteEncontrado);
-                    this.mostrarInfo(`Cliente encontrado: ${clienteEncontrado.nombres} ${clienteEncontrado.apellidos} (ID: ${clienteEncontrado.id_cliente}), pero no tiene facturas registradas`);
+        } else{
+            factura.forEach((factura, index) => {
+                const div = document.createElement('div');
+                const facturasRadioinput = document.createElement('input')
+                facturasRadioinput.type = 'radio'
+                facturasRadioinput.value = factura.id
+                facturasRadioinput.name = 'facturas-disponibles-seleccion'
+                facturasRadioinput.id =  factura.id
+                if (index === 0) {
+                    facturasRadioinput.checked = true;
                 }
-            } else {
-                // Si no encuentra factura directa ni cliente, buscar venta y generar factura
-                console.log('No se encontró factura ni cliente, buscando venta...');
-                const venta = this.ventas.find(v => v.idCliente === termino || v.id === termino);
+                const facturasLabelInput = document.createElement('label')
+                facturasLabelInput.textContent = factura.id
+                facturasLabelInput.htmlFor = factura.id            
+                div.appendChild(facturasRadioinput)
+                div.appendChild(facturasLabelInput)
+                modalFacturas.appendChild(div);
+            });
 
-                if (venta) {
-                    console.log('Venta encontrada, generando factura:', venta);
-                    this.generarFacturaDesdeVenta(venta.id);
-                    this.mostrarInfo(`Factura generada para la venta del cliente ${termino}`);
-                } else {
-                    this.mostrarError('No se encontró factura, cliente ni venta para el criterio de búsqueda: ' + termino);
-                }
-            }
+            const seleccionarFacturaBoton = document.createElement('button')
+            seleccionarFacturaBoton.textContent = 'Mostrar Factura' 
+            const cancelarSeleccionarFacturaBoton = document.createElement('button')
+            cancelarSeleccionarFacturaBoton.textContent = 'Cancelar'       
+            modalFacturas.appendChild(seleccionarFacturaBoton)
+            modalFacturas.appendChild(cancelarSeleccionarFacturaBoton)
+
+            seleccionarFacturaBoton.addEventListener('click',() =>{
+                const seleccionado = document.querySelector('input[name="facturas-disponibles-seleccion"]:checked');           
+                this.cargarFactura(seleccionado.value);
+                modalFacturas.style.display = 'none'
+            })
+            cancelarSeleccionarFacturaBoton.addEventListener('click',() =>{
+                modalFacturas.style.display = 'none'
+            })
+
         }
+        
+
+
+        // if (factura) {
+        //     //console.log('✅ FACTURA ENCONTRADA:', factura);
+
+        //     // RENDERIZAR FACTURA CON DEBUGGING
+        //     this.renderizarFactura(factura);
+
+        //     // FORZAR VISIBILIDAD
+        //     const container = document.getElementById('factura-content');
+        //     const listaContainer = document.getElementById('lista-facturas');
+
+        //     //console.log('📦 Container factura-content encontrado:', !!container);
+        //     //console.log('📦 Container lista-facturas encontrado:', !!listaContainer);
+
+        //     if (container) {
+        //         container.style.display = 'block';
+        //         container.style.visibility = 'visible';
+        //         container.style.opacity = '1';
+        //         //console.log('🎨 Estilos forzados en factura-content');
+        //     }
+
+        //     this.mostrarInfo(`Factura ${factura.numero} encontrada`);
+        // } else {
+        //     // Buscar cliente en el registro de clientes
+        //     const clientes = JSON.parse(localStorage.getItem('clientes_cafeteria.json') || '{}');
+        //     let clienteEncontrado = Object.values(clientes).find(c =>
+        //         c.clienteID === termino ||
+        //         c.nombres.toLowerCase().includes(termino.toLowerCase()) ||
+        //         c.apellidos.toLowerCase().includes(termino.toLowerCase()) ||
+        //         `${c.nombres} ${c.apellidos}`.toLowerCase().includes(termino.toLowerCase())
+        //     );
+
+        //     if (clienteEncontrado) {
+        //         //console.log('Cliente encontrado:', clienteEncontrado);
+
+        //         // Buscar facturas asociadas al cliente
+        //         const facturasCliente = this.facturas.filter(f =>
+        //             f.cliente && f.cliente.id === clienteEncontrado.clienteID
+        //         );
+
+        //         if (facturasCliente.length > 0) {
+        //             // Mostrar lista de facturas del cliente
+        //             this.mostrarFacturasCliente(clienteEncontrado, facturasCliente);
+        //             this.mostrarInfo(`Se encontraron ${facturasCliente.length} factura(s) para el cliente ${clienteEncontrado.nombres} ${clienteEncontrado.apellidos}`);
+        //         } else {
+        //             // Mostrar mensaje de cliente encontrado pero sin facturas
+        //             this.mostrarClienteSinFacturas(clienteEncontrado);
+        //             this.mostrarInfo(`Cliente encontrado: ${clienteEncontrado.nombres} ${clienteEncontrado.apellidos} (ID: ${clienteEncontrado.clienteID}), pero no tiene facturas registradas`);
+        //         }
+        //     } else {
+        //         // Si no encuentra factura directa ni cliente, buscar venta y generar factura
+        //         //console.log('No se encontró factura ni cliente, buscando venta...');
+        //         const venta = this.ventas.find(v => v.idCliente === termino || v.id === termino);
+
+        //         if (venta) {
+        //             //console.log('Venta encontrada, generando factura:', venta);
+        //             this.generarFacturaDesdeVenta(venta.id);
+        //             this.mostrarInfo(`Factura generada para la venta del cliente ${termino}`);
+        //         } else {
+        //             this.mostrarError('No se encontró factura, cliente ni venta para el criterio de búsqueda: ' + termino);
+        //         }
+        //     }
+        // }
     }
 
     actualizarEstadisticas() {
@@ -554,7 +629,38 @@ class SistemaFacturacion {
     }
 
     imprimirFactura() {
-        window.print();
+        // Verificar si hay una factura cargada
+        const facturaContent = document.getElementById('factura-content');
+        const factura = facturaContent.querySelector('.factura');
+        
+        if (!factura) {
+            this.mostrarError('No hay ninguna factura cargada para imprimir');
+            return;
+        }
+        
+        // Detectar si la factura es muy larga (muchos productos)
+        const productosTabla = factura.querySelector('.tabla-productos tbody');
+        if (productosTabla && productosTabla.children.length > 15) {
+            // Agregar clase para facturas largas
+            factura.classList.add('factura-larga');
+        }
+        
+        // Mensaje previo
+        console.log('Preparando impresión de factura...');
+        const header = document.querySelector('.page-header');
+        if (header) {
+            header.style.display = 'none';  // Asegura que la cabecera no se imprima
+        }
+        factura.style.pageBreakBefore = "always";
+        // Pequeño delay para asegurar que los estilos se apliquen
+        setTimeout(() => {
+            window.print();
+            
+            // Remover clase después de imprimir
+            setTimeout(() => {
+                factura.classList.remove('factura-larga');
+            }, 500);
+        }, 100);
     }
 
     descargarPDF() {
@@ -567,17 +673,17 @@ class SistemaFacturacion {
     }
 
     mostrarInfo(mensaje) {
-        console.log('Info:', mensaje);
+        //console.log('Info:', mensaje);
         alert('Info: ' + mensaje);
     }
 
     // Método para debugging
     debug_mostrarDatos() {
-        console.log('=== DEBUG FACTURACIÓN ===');
-        console.log('Facturas:', this.facturas);
-        console.log('Ventas:', this.ventas);
-        console.log('Clientes registro:', JSON.parse(localStorage.getItem('clientes_cafeteria')));
-        console.log('========================');
+        //console.log('=== DEBUG FACTURACIÓN ===');
+        //console.log('Facturas:', this.facturas);
+        //console.log('Ventas:', this.ventas);
+        //console.log('Clientes registro:', JSON.parse(localStorage.getItem('clientes_cafeteria.json')));
+        //console.log('========================');
     }
 
     // Mostrar lista de facturas de un cliente específico
@@ -590,9 +696,9 @@ class SistemaFacturacion {
                 <h2>Facturas del Cliente</h2>
                 <div class="cliente-info">
                     <h3>👤 ${cliente.nombres} ${cliente.apellidos}</h3>
-                    <p><strong>ID:</strong> ${cliente.id_cliente}</p>
-                    <p><strong>Documento:</strong> ${cliente.tipo_documento} ${cliente.numero_documento}</p>
-                    <p><strong>Email:</strong> ${cliente.correo_electronico}</p>
+                    <p><strong>ID:</strong> ${cliente.clienteID}</p>
+                    <p><strong>Documento:</strong> ${cliente.tipoDocumento} ${cliente.numDocumento}</p>
+                    <p><strong>Email:</strong> ${cliente.correoElectronico}</p>
                 </div>
                 <div class="lista-facturas-cliente">
                     ${facturas.map(factura => `
@@ -627,9 +733,9 @@ class SistemaFacturacion {
                 <h2>Cliente Encontrado</h2>
                 <div class="cliente-info">
                     <h3>👤 ${cliente.nombres} ${cliente.apellidos}</h3>
-                    <p><strong>ID:</strong> ${cliente.id_cliente}</p>
-                    <p><strong>Documento:</strong> ${cliente.tipo_documento} ${cliente.numero_documento}</p>
-                    <p><strong>Email:</strong> ${cliente.correo_electronico}</p>
+                    <p><strong>ID:</strong> ${cliente.clienteID}</p>
+                    <p><strong>Documento:</strong> ${cliente.tipoDocumento} ${cliente.numDocumento}</p>
+                    <p><strong>Email:</strong> ${cliente.correoElectronico}</p>
                 </div>
                 <div class="mensaje-sin-facturas">
                     <p>Este cliente no tiene facturas registradas en el sistema.</p>

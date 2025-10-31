@@ -37,8 +37,8 @@
 
         <div class="empleados-container">
         <div class="empleados-nav">
-            <button class="nav-btn active" onclick="mostrarSeccion('registro')">📝 Registrar Empleado</button>
-            <button class="nav-btn" onclick="mostrarSeccion('lista')">📋 Lista de Empleados</button>
+            <button id="registrar-empleado-boton" class="nav-btn active" >📝 Registrar Empleado</button>
+            <button id="lista-empleados-boton" class="nav-btn" >📋 Lista de Empleados</button>
         </div>
 
 
@@ -72,6 +72,7 @@
                         <div class="input-group">
                             <label for="emp-fecha-nacimiento">Fecha de Nacimiento:</label>
                             <input type="date" id="emp-fecha-nacimiento" name="fechaNacimiento" required>
+                            <span class="error-message" id="error-fecha-nacimiento"></span>
                         </div>
                         <div class="input-group">
                             <label for="emp-cargo">Cargo:</label>
@@ -143,7 +144,7 @@
         </div>
     </footer>
 
-    <script src="js/empleados.js"></script>
-    <script src="js/global.js"></script>
+    <script type="module" src="js/empleados.js"></script>
+
 </body>
 </html>

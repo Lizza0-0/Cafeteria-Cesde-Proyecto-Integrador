@@ -1,8 +1,8 @@
 class SistemaReportes {
     constructor() {
-        this.ventas = JSON.parse(localStorage.getItem('ventas')) || [];
-        this.clientes = JSON.parse(localStorage.getItem('clientes')) || [];
-        this.empleados = JSON.parse(localStorage.getItem('empleados')) || [];
+        this.ventas = JSON.parse(localStorage.getItem('ventas.json')) || [];
+        this.clientes = JSON.parse(localStorage.getItem('clientes_cafeteria.json')) || [];
+        this.empleados = JSON.parse(localStorage.getItem('empleados_cafeteria.json')) || [];
         this.productos = this.initProductos();
         this.init();
     }
@@ -15,43 +15,7 @@ class SistemaReportes {
     }
 
     initProductos() {
-        // Usar los mismos productos del sistema de compras
-        return {
-            // Café Caliente
-            'Cafe_Espresso_Caliente': { id: 52, nombre: 'Café Espresso', precio: 3000, categoria: 'Café', subcategoria: 'Caliente' },
-            'Cafe_Latte_Caliente': { id: 53, nombre: 'Café Latte', precio: 4500, categoria: 'Café', subcategoria: 'Caliente' },
-            'Cafe_Moka_Caliente': { id: 54, nombre: 'Café Moka', precio: 5000, categoria: 'Café', subcategoria: 'Caliente' },
-            'Cafe_Americano_Caliente': { id: 55, nombre: 'Café Americano', precio: 3500, categoria: 'Café', subcategoria: 'Caliente' },
-            'Cappuccino_Caliente': { id: 56, nombre: 'Cappuccino', precio: 4500, categoria: 'Café', subcategoria: 'Caliente' },
-            
-            // Café Frío
-            'Frappe': { id: 57, nombre: 'Frappe', precio: 6000, categoria: 'Café', subcategoria: 'Frío' },
-            'Cafe_Latte_Frio': { id: 58, nombre: 'Café Latte Frío', precio: 5000, categoria: 'Café', subcategoria: 'Frío' },
-            'Cafe_Americano_Frio': { id: 59, nombre: 'Café Americano Frío', precio: 4000, categoria: 'Café', subcategoria: 'Frío' },
-            'Cappuccino_Frio': { id: 60, nombre: 'Cappuccino Frío', precio: 5000, categoria: 'Café', subcategoria: 'Frío' },
-            'Cold_Brew': { id: 61, nombre: 'Cold Brew', precio: 5500, categoria: 'Café', subcategoria: 'Frío' },
-            
-            // Pastelería Salada
-            'Croissant_Mantequilla': { id: 14, nombre: 'Croissant de Mantequilla', precio: 3500, categoria: 'Pastelería', subcategoria: 'Salada' },
-            'Croissant_Jamon_Queso': { id: 15, nombre: 'Croissant de Jamón y Queso', precio: 4500, categoria: 'Pastelería', subcategoria: 'Salada' },
-            'Empanada_Pollo': { id: 16, nombre: 'Empanada de Pollo', precio: 3000, categoria: 'Pastelería', subcategoria: 'Salada' },
-            'Empanada_Carne': { id: 17, nombre: 'Empanada de Carne', precio: 3000, categoria: 'Pastelería', subcategoria: 'Salada' },
-            'Sandwich_Pollo': { id: 18, nombre: 'Sandwich de Pollo', precio: 6500, categoria: 'Pastelería', subcategoria: 'Salada' },
-            
-            // Pastelería Dulce
-            'Muffin_Chocolate': { id: 19, nombre: 'Muffin de Chocolate', precio: 4000, categoria: 'Pastelería', subcategoria: 'Dulce' },
-            'Muffin_Arandanos': { id: 20, nombre: 'Muffin de Arándanos', precio: 4000, categoria: 'Pastelería', subcategoria: 'Dulce' },
-            'Cheesecake': { id: 21, nombre: 'Cheesecake', precio: 6000, categoria: 'Pastelería', subcategoria: 'Dulce' },
-            'Tiramisu': { id: 22, nombre: 'Tiramisú', precio: 7000, categoria: 'Pastelería', subcategoria: 'Dulce' },
-            'Brownie': { id: 23, nombre: 'Brownie', precio: 4500, categoria: 'Pastelería', subcategoria: 'Dulce' },
-            
-            // Bebidas
-            'Agua_Natural': { id: 24, nombre: 'Agua Natural', precio: 2000, categoria: 'Bebidas', subcategoria: 'Sin Gas' },
-            'Agua_Con_Gas': { id: 25, nombre: 'Agua con Gas', precio: 2500, categoria: 'Bebidas', subcategoria: 'Con Gas' },
-            'Jugo_Naranja': { id: 26, nombre: 'Jugo de Naranja Natural', precio: 4500, categoria: 'Bebidas', subcategoria: 'Jugos' },
-            'Jugo_Limon': { id: 27, nombre: 'Limonada', precio: 3500, categoria: 'Bebidas', subcategoria: 'Jugos' },
-            'Smoothie_Fresa': { id: 28, nombre: 'Smoothie de Fresa', precio: 6000, categoria: 'Bebidas', subcategoria: 'Smoothies' }
-        };
+        return JSON.parse(localStorage.getItem('productos_cafeteria.json')) || [];
     }
 
     configurarFechas() {
@@ -87,8 +51,8 @@ class Reporte {
 class GestorReportes {
     constructor() {
         // Cargar datos de ejemplo desde localStorage o usar vacío
-        this.ventas = JSON.parse(localStorage.getItem('ventas')) || [];
-        this.empleados = JSON.parse(localStorage.getItem('empleados')) || [];
+        this.ventas = JSON.parse(localStorage.getItem('ventas.json')) || [];
+        this.empleados = JSON.parse(localStorage.getItem('empleados_cafeteria.json')) || [];
     }
 
     // Crear un reporte de ventas
@@ -140,9 +104,16 @@ class GestorReportes {
         }
     }
 
+    formatearFecha(){
+        const hoy = new Date();
+        const dia = String(hoy.getDate()).padStart(2, '0');
+        const mes = String(hoy.getMonth() + 1).padStart(2, '0'); // Los meses van de 0 a 11
+        const año = hoy.getFullYear();     
+        return `${dia}/${mes}/${año}`                   
+    }
     actualizarEstadisticasGenerales() {
-        const hoy = new Date().toISOString().split('T')[0];
-        const ayer = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+        const hoy = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Bogota' });
+        const ayer = new Date(Date.now() - 24 * 60 * 60 * 1000).toLocaleDateString('sv-SE', { timeZone: 'America/Bogota' });
         
         // Ventas de hoy
         const ventasHoy = this.ventas.filter(v => v.fechaFormateada === hoy);
@@ -167,7 +138,7 @@ class GestorReportes {
         document.getElementById('ventas-hoy').textContent = `$${totalHoy.toLocaleString('es-CO')}`;
         document.getElementById('ventas-mes').textContent = `$${totalMes.toLocaleString('es-CO')}`;
         document.getElementById('total-productos').textContent = productosHoy;
-        document.getElementById('clientes-activos').textContent = clientesActivos;
+        
         
         // Comparaciones
         const cambioAyer = totalAyer > 0 ? ((totalHoy - totalAyer) / totalAyer * 100) : 0;
@@ -175,7 +146,7 @@ class GestorReportes {
         document.getElementById('comparacion-ayer').textContent = `${simboloAyer} ${Math.abs(cambioAyer).toFixed(1)}% vs ayer`;
         
         document.getElementById('comparacion-productos').textContent = `${productosHoy} items`;
-        document.getElementById('comparacion-clientes').textContent = `de ${this.clientes.length} total`;
+        
     }
 
     actualizarDashboard() {
@@ -220,15 +191,15 @@ class GestorReportes {
     }
 
     obtenerDatosPorPeriodo(periodo) {
-        const hoy = new Date();
+        const hoy = new Date(); // Fecha actual en hora local
         let fechaInicio;
 
         switch (periodo) {
             case 'hoy':
-                fechaInicio = new Date(hoy.getTime());
+                fechaInicio = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
                 break;
             case 'semana':
-                fechaInicio = new Date(hoy.getTime() - 7 * 24 * 60 * 60 * 1000);
+                fechaInicio = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() - 7);
                 break;
             case 'mes':
                 fechaInicio = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
@@ -244,10 +215,11 @@ class GestorReportes {
         }
 
         return this.ventas.filter(venta => {
-            const fechaVenta = new Date(venta.fecha);
+            const fechaVenta = new Date(venta.fecha); // venta.fecha en formato 'yyyy-mm-dd'
             return fechaVenta >= fechaInicio && fechaVenta <= hoy;
         });
     }
+
 
     generarGraficoVentasDiarias(ventas) {
         const ventasPorDia = {};
@@ -277,7 +249,7 @@ class GestorReportes {
                         <div class="barra-container">
                             <div class="barra" style="height: ${altura}%"></div>
                             <div class="barra-valor">$${valor.toLocaleString('es-CO', { maximumFractionDigits: 0 })}</div>
-                            <div class="barra-fecha">${new Date(fecha).toLocaleDateString('es-CO', { month: 'short', day: 'numeric' })}</div>
+                            <div class="barra-fecha">${new Date(fecha + 'T00:00:00-05:00').toLocaleDateString('es-CO', { month: 'short', day: 'numeric' })}</div>
                         </div>
                     `;
                 }).join('')}
@@ -291,18 +263,21 @@ class GestorReportes {
         ventas.forEach(venta => {
             if (venta.items) {
                 venta.items.forEach(item => {
-                    const producto = this.productos[item.key];
-                    if (producto) {
-                        if (!productosVendidos[item.key]) {
-                            productosVendidos[item.key] = {
-                                nombre: producto.nombre,
-                                cantidad: 0,
-                                ingresos: 0
-                            };
-                        }
-                        productosVendidos[item.key].cantidad += item.cantidad;
-                        productosVendidos[item.key].ingresos += item.subtotal;
+                    const nombre = item.nombre;
+                    const cantidad = item.cantidad;
+                    const precio = item.precio;
+                    const subtotal = cantidad * precio;
+                    
+                    if (!productosVendidos[nombre]) {
+                        productosVendidos[nombre] = {
+                            nombre,
+                            cantidad: 0,
+                            ingresos: 0
+                        };
                     }
+                    productosVendidos[nombre].cantidad += cantidad;
+                    productosVendidos[nombre].ingresos += subtotal;
+                    
                 });
             }
         });
@@ -332,10 +307,11 @@ class GestorReportes {
 
     generarResumenVentas(ventas) {
         const totalVentas = ventas.length;
+        
         const totalIngresos = ventas.reduce((sum, v) => sum + v.total, 0);
         const promedioVenta = totalVentas > 0 ? totalIngresos / totalVentas : 0;
-        const totalDescuentos = ventas.reduce((sum, v) => sum + (v.descuentoMonto || 0), 0);
-
+        const totalDescuentos = ventas.reduce((sum, v) => sum + (v.totalSinDescuento - v.total || 0), 0);
+        
         return `
             <div class="resumen-grid">
                 <div class="resumen-item">
@@ -362,21 +338,24 @@ class GestorReportes {
         const clientesVentas = {};
         
         ventas.forEach(venta => {
-            if (venta.idCliente) {
-                if (!clientesVentas[venta.idCliente]) {
-                    clientesVentas[venta.idCliente] = {
+            
+            if (venta.cliente.clienteID) {
+                
+                if (!clientesVentas[venta.cliente.clienteID]) {
+                    clientesVentas[venta.cliente.clienteID] = {
                         total: 0,
                         compras: 0
                     };
                 }
-                clientesVentas[venta.idCliente].total += venta.total;
-                clientesVentas[venta.idCliente].compras += 1;
+                clientesVentas[venta.cliente.clienteID].total += venta.total;
+                clientesVentas[venta.cliente.clienteID].compras += 1;
             }
         });
-
+        
         const topClientes = Object.entries(clientesVentas)
             .map(([clienteId, datos]) => {
-                const cliente = this.clientes.find(c => c.id === clienteId);
+                const cliente = this.clientes.find(c => c.clienteID === Number(clienteId));
+              
                 return {
                     nombre: cliente ? `${cliente.nombres} ${cliente.apellidos}` : `Cliente ${clienteId}`,
                     ...datos

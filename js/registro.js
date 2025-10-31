@@ -3,6 +3,8 @@
  * Gestión completa de registro y validación de clientes
  */
 
+import Cliente from "./cliente.js";
+
 class SistemaRegistro {
     constructor() {
         this.clientes = this.cargarClientes();
@@ -17,17 +19,27 @@ class SistemaRegistro {
         this.generarIdCliente();
         this.actualizarEstadisticas();
         this.configurarBusqueda();
-        this.verificarClienteAEditar();
+        this.verificarClienteAEditar();        
     }
 
     cargarClientes() {
-        const clientesGuardados = localStorage.getItem('clientes_cafeteria');
-        return clientesGuardados ? JSON.parse(clientesGuardados) : {};
+        const clientesGuardados = localStorage.getItem('clientes_cafeteria.json');
+        return clientesGuardados ? JSON.parse(clientesGuardados) : [];
     }
 
-    guardarClientes() {
-        localStorage.setItem('clientes_cafeteria', JSON.stringify(this.clientes));
-        localStorage.setItem('contador_clientes', this.contadorClientes.toString());
+    guardarClientes(datosCliente) {
+        
+        console.log('Creando cliente');
+        const nuevoCliente = new Cliente(datosCliente.nombres,datosCliente.apellidos,datosCliente.numero_documento,
+            datosCliente.fecha_nacimiento,datosCliente.correo_electronico,datosCliente.telefono_principal,null,
+            datosCliente.tipo_documento,datosCliente.genero,datosCliente.telefono_secundario,datosCliente.rol_institucion,
+            datosCliente.descuentos
+        )
+        
+        this.clientes.push(nuevoCliente)
+        console.log(nuevoCliente);
+        localStorage.setItem('clientes_cafeteria.json', JSON.stringify(this.clientes));
+        // localStorage.setItem('contador_clientes', this.contadorClientes.toString());
     }
 
     configurarBusqueda() {
@@ -1005,9 +1017,18 @@ class SistemaRegistro {
     recopilarDatosFormulario() {
         const formulario = document.getElementById('registro-clientes');
         const formData = new FormData(formulario);
-        
-        const datos = {
-            id_cliente: document.getElementById('id_cliente').value,
+        const descuentoSeleccionado = document.querySelector('input[name="descuentos[]"]:checked');
+        let descuentoValor = 0.0
+
+        if(descuentoSeleccionado.value=='estudiante'){
+            descuentoValor = 0.10
+        } else if (descuentoSeleccionado.value =='profesor'){
+            descuentoValor = 0.15
+        } else if (descuentoSeleccionado.value =='empleado'){
+            descuentoValor = 0.20
+        }
+
+        const datos = {            
             nombres: formData.get('nombres'),
             apellidos: formData.get('apellidos'),
             tipo_documento: formData.get('tipo_documento'),
@@ -1017,24 +1038,8 @@ class SistemaRegistro {
             telefono_principal: formData.get('telefono_principal'),
             telefono_secundario: formData.get('telefono_secundario') || null,
             correo_electronico: formData.get('correo_electronico').toLowerCase(),
-            ciudad: formData.get('ciudad'),
-            barrio: formData.get('barrio') || null,
-            direccion_completa: formData.get('direccion_completa') || null,
-            rol_institucion: formData.get('rol_institucion'),
-            programa_academico: formData.get('programa_academico') || null,
-            semestre_actual: formData.get('semestre_actual') || null,
-            jornada: formData.get('jornada') || null,
-            numero_estudiante: formData.get('numero_estudiante') || null,
-            departamento: formData.get('departamento') || null,
-            tipo_vinculacion: formData.get('tipo_vinculacion') || null,
-            descuentos: formData.getAll('descuentos[]'),
-            notificaciones: formData.getAll('notificaciones[]'),
-            // Términos y condiciones eliminado
-            acepta_comunicaciones: formData.get('acepta_comunicaciones') === 'on',
-            fecha_registro: new Date().toISOString(),
-            estado: 'activo',
-            activo: true,
-            esVip: false
+            rol_institucion: formData.get('rol_institucion'),            
+            descuentos: descuentoValor
         };
 
         return datos;
@@ -1048,7 +1053,8 @@ class SistemaRegistro {
             // Guardar cliente
             this.clientes[datosCliente.id_cliente] = datosCliente;
             this.contadorClientes++;
-            this.guardarClientes();
+            
+            this.guardarClientes(datosCliente);
 
             return datosCliente;
 
@@ -1073,12 +1079,12 @@ class SistemaRegistro {
         const modal = document.createElement('div');
         modal.className = 'modal-exito-registro';
         
-        const descuentosTexto = cliente.descuentos.length > 0 
-            ? cliente.descuentos.map(d => {
-                const porcentajes = { 'estudiante': 10, 'profesor': 15, 'empleado': 20 };
-                return `${d} (${porcentajes[d]}%)`;
-              }).join(', ')
-            : 'Ninguno';
+        // const descuentosTexto = cliente.descuentos.length > 0 
+        //     ? cliente.descuentos.map(d => {
+        //         const porcentajes = { 'estudiante': 10, 'profesor': 15, 'empleado': 20 };
+        //         return `${d} (${porcentajes[d]}%)`;
+        //       }).join(', ')
+        //     : 'Ninguno';
 
         modal.innerHTML = `
             <div class="modal-content">
@@ -1092,7 +1098,7 @@ class SistemaRegistro {
                         <p><strong>ID de Cliente:</strong> ${cliente.id_cliente}</p>
                         <p><strong>Correo:</strong> ${cliente.correo_electronico}</p>
                         <p><strong>Rol:</strong> ${this.obtenerNombreRol(cliente.rol_institucion)}</p>
-                        <p><strong>Descuentos aplicables:</strong> ${descuentosTexto}</p>
+                        <p><strong>Descuentos aplicables:</strong> ${cliente.descuentos}</p>
                     </div>
                     <div class="siguiente-pasos">
                         <h5>📋 Próximos pasos:</h5>
@@ -1174,9 +1180,9 @@ class SistemaRegistro {
         
         return {
             total: clientes.length,
-            estudiantes: clientes.filter(c => c.rol_institucion === 'estudiante').length,
-            profesores: clientes.filter(c => c.rol_institucion === 'profesor').length,
-            empleados: clientes.filter(c => c.rol_institucion === 'administrativo').length
+            estudiantes: clientes.filter(c => c.rolInstitucion === 'estudiante').length,
+            profesores: clientes.filter(c => c.rolInstitucion === 'profesor').length,
+            empleados: clientes.filter(c => c.rolInstitucion === 'administrativo').length
         };
     }
 
