@@ -1130,7 +1130,7 @@ header .nav-container .nav-logo {
 /* ================================================
    MODO OSCURO (Opcional)
    ================================================ */
-
+/*
 @media (prefers-color-scheme: dark) {
     :root {
         --bg-primary: #1a1a1a;
@@ -1152,6 +1152,7 @@ header .nav-container .nav-logo {
         color: var(--text-primary);
     }
 }
+    */
 
 /* ================================================
    IMPRESIÓN
@@ -1173,6 +1174,30 @@ header .nav-container .nav-logo {
     .resumen-factura {
         break-inside: avoid;
         border: 2px solid var(--text-primary);
+    }
+    
+    /* Oculta el header de la página y el mensaje de Sistema de Facturación al imprimir */
+    section.page-header,
+    .page-header,
+    main .page-header,
+    main > .page-header,
+    .main-content > .page-header {
+        display: none !important;
+        height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+    }
+    
+    /* Elimina márgenes y padding del contenedor principal */
+    .main-content,
+    .facturacion-container,
+    .facturacion-layout,
+    .factura-principal {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        box-shadow: none !important;
     }
 }
 

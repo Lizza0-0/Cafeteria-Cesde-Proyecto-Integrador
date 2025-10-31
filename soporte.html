@@ -22,7 +22,7 @@
                 <ul class="nav-list">
                     <li><a href="index.html" class="nav-link">🏠 Inicio</a></li>
                     <li><a href="empleados.html" class="nav-link">👨‍💼 Empleados</a></li>
-                    <li><a href="soporte.html" class="nav-link active">🆘 Soporte</a></li>
+                    <li><a href="soporte.html" class="nav-link active">🔧 Soporte</a></li>
                 </ul>
             </div>
         </nav>
@@ -33,7 +33,7 @@
         <!-- Header de la página -->
         <section class="page-header">
             <h1>
-                <span class="title-icon">🆘</span>
+                <span class="title-icon"></span>
                 Información y Reporte
             </h1>
             <p>Utiliza este formulario para reportar incidencias o compartir información relevante.</p>
@@ -100,8 +100,8 @@
                                 <input type="text" id="nombre_empleado" name="nombre_empleado" class="input-field" required />
                             </div>
                         </div>
-                        <!-- Eliminados campos de Cargo y Turno -->
-                        <div class="input-row">
+
+D                        <div class="input-row">
                             <div class="input-group">
                                 <label for="email_empleado" class="input-label required">Email:</label>
                                 <input type="email" id="email_empleado" name="email_empleado" class="input-field" required />
@@ -137,13 +137,12 @@
                             <div class="input-group">
                                 <label for="nivel_prioridad" class="input-label required">Nivel de Prioridad:</label>
                                 <select id="nivel_prioridad" name="nivel_prioridad" class="input-field" required>
-                                    <option value="">--Se calculará automáticamente--</option>
+                                    <option value="">--Selecciona el nivel--</option>
                                     <option value="critica">🔴 CRÍTICA - Operación detenida</option>
                                     <option value="alta">🟠 ALTA - Afecta productividad</option>
                                     <option value="media">🟡 MEDIA - Molestia menor</option>
                                     <option value="baja">🟢 BAJA - Mejora/Sugerencia</option>
                                 </select>
-                                <small class="input-help">La prioridad se calcula automáticamente según el impacto</small>
                             </div>
                         </div>
                         
@@ -211,10 +210,10 @@
                         <div class="file-tips">
                             <h4>💡 Formatos Permitidos:</h4>
                             <div class="file-formats">
-                                <span class="format-tag">📷 JPG/PNG</span>
-                                <span class="format-tag">📄 PDF</span>
-                                <span class="format-tag">📝 DOC/DOCX</span>
-                                <span class="format-tag">📋 TXT</span>
+                                <span class="format-tag"> JPG/PNG</span>
+                                <span class="format-tag"> PDF</span>
+                                <span class="format-tag"> DOC/DOCX</span>
+                                <span class="format-tag"> TXT</span>
                             </div>
                         </div>
                     </fieldset>
@@ -244,15 +243,15 @@
                     <!-- Acciones del formulario -->
                     <div class="form-actions">
                         <button type="submit" class="btn-primary">
-                            <span class="btn-icon">📨</span>
+                            <span class="btn-icon"></span>
                             Enviar Ticket de Soporte
                         </button>
                         <button type="reset" class="btn-secondary">
-                            <span class="btn-icon">🔄</span>
+                            <span class="btn-icon"></span>
                             Limpiar Formulario
                         </button>
                         <a href="index.html" class="btn-link">
-                            <span class="btn-icon">🏠</span>
+                            <span class="btn-icon"></span>
                             Volver al Inicio
                         </a>
                     </div>
@@ -265,16 +264,16 @@
     </main>
 
     <!-- Footer -->
-    <footer class="footer">
+     <footer class="footer">
         <div class="footer-content">
-            <div class="footer-section">
-                <h3>Cafetería Cesde</h3>
-                <p>El mejor café para estudiantes y profesionales</p>
-            </div>
             <div class="footer-section">
                 <h3>Contacto</h3>
                 <p>📞 Soporte: 3008694578</p>
                 <p>📧 Email: equipocesde25@gmail.com</p>
+            </div>
+                        <div class="footer-section">
+                <h3>Cafetería Cesde</h3>
+                <p>El mejor café para estudiantes y profesionales</p>
             </div>
             <div class="footer-section">
                 <h3>Horarios</h3>
@@ -309,13 +308,18 @@
             const ahora = new Date();
             const hora = ahora.getHours();
             const dia = ahora.getDay();
-            
+
             const statusDot = document.querySelector('.status-dot');
             const statusText = document.querySelector('.status-text');
-            
+
+            if (!statusDot || !statusText) {
+                // Si los elementos no existen, no hacer nada para evitar errores
+                return;
+            }
+
             const esDiaLaboral = dia >= 1 && dia <= 6; // Lunes a sábado
             const esHorarioAtencion = hora >= 7 && hora < 18;
-            
+
             if (esDiaLaboral && esHorarioAtencion) {
                 statusDot.className = 'status-dot active';
                 statusText.textContent = 'Servicio disponible - Respuesta inmediata';

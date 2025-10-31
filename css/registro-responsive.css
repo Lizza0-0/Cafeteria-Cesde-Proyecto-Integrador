@@ -454,6 +454,7 @@ textarea.input-field {
    TÉRMINOS Y CONDICIONES
    ================================================ */
 
+   /*
 .terms-container {
     background: var(--bg-secondary);
     border-radius: var(--border-radius);
@@ -498,10 +499,11 @@ textarea.input-field {
     border-color: var(--primary-color);
     background: rgba(139, 69, 19, 0.05);
 }
-
+*/
 /* ================================================
    ACCIONES DEL FORMULARIO
    ================================================ */
+   
 
 .form-actions {
     padding: var(--spacing-lg);
@@ -998,220 +1000,6 @@ textarea.input-field {
     }
 }
 
-/* ================================================
-   PANEL DE BÚSQUEDA DE CLIENTES
-   ================================================ */
-
-.panel-busqueda {
-    background: linear-gradient(135deg, rgba(23, 162, 184, 0.1), rgba(40, 167, 69, 0.05));
-    border: 2px solid var(--info-color);
-    border-radius: var(--border-radius);
-    padding: var(--spacing-lg);
-    margin-bottom: var(--spacing-lg);
-}
-
-.busqueda-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: var(--spacing-md);
-}
-
-.busqueda-header h3 {
-    color: var(--info-color);
-    margin: 0;
-    font-size: 1.3rem;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.busqueda-container {
-    transition: all 0.3s ease;
-}
-
-.busqueda-formulario {
-    margin-bottom: var(--spacing-md);
-}
-
-.busqueda-formulario .input-group {
-    display: flex;
-    gap: var(--spacing-sm);
-    align-items: stretch;
-}
-
-.busqueda-formulario input {
-    flex: 1;
-    padding: var(--spacing-sm);
-    border: 2px solid var(--bg-light);
-    border-radius: var(--border-radius);
-    font-size: 1rem;
-    transition: border-color 0.3s ease;
-}
-
-.busqueda-formulario input:focus {
-    outline: none;
-    border-color: var(--info-color);
-}
-
-.resultados-busqueda {
-    max-height: 400px;
-    overflow-y: auto;
-    border-radius: var(--border-radius);
-}
-
-.cliente-resultado {
-    background: var(--bg-primary);
-    border: 1px solid var(--bg-light);
-    border-radius: var(--border-radius);
-    padding: var(--spacing-md);
-    margin-bottom: var(--spacing-sm);
-    transition: all 0.3s ease;
-    cursor: pointer;
-}
-
-.cliente-resultado:hover {
-    background: rgba(23, 162, 184, 0.1);
-    border-color: var(--info-color);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-}
-
-.cliente-info {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: var(--spacing-md);
-    align-items: center;
-}
-
-.cliente-datos h4 {
-    margin: 0 0 4px 0;
-    color: var(--primary-color);
-    font-size: 1.1rem;
-}
-
-.cliente-datos p {
-    margin: 2px 0;
-    color: var(--text-secondary);
-    font-size: 0.9rem;
-}
-
-.cliente-acciones {
-    display: flex;
-    gap: 8px;
-}
-
-.btn-accion {
-    padding: 6px 12px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 0.8rem;
-    transition: all 0.2s ease;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-}
-
-.btn-editar {
-    background: var(--warning-color);
-    color: white;
-}
-
-.btn-ver {
-    background: var(--info-color);
-    color: white;
-}
-
-.btn-eliminar {
-    background: var(--error-color);
-    color: white;
-}
-
-.btn-accion:hover {
-    transform: scale(1.05);
-}
-
-.sin-resultados {
-    text-align: center;
-    padding: var(--spacing-lg);
-    color: var(--text-secondary);
-    font-style: italic;
-}
-
-.sin-resultados::before {
-    content: '🔍';
-    display: block;
-    font-size: 3rem;
-    margin-bottom: var(--spacing-sm);
-}
-
-/* Estados de cliente */
-.cliente-activo {
-    border-left: 4px solid var(--success-color);
-}
-
-.cliente-inactivo {
-    border-left: 4px solid var(--error-color);
-    opacity: 0.7;
-}
-
-.cliente-vip {
-    border-left: 4px solid #ffd700;
-    background: rgba(255, 215, 0, 0.1);
-}
-
-/* Badges de estado */
-.badge {
-    padding: 4px 8px;
-    border-radius: 12px;
-    font-size: 0.7rem;
-    font-weight: bold;
-    text-transform: uppercase;
-}
-
-.badge-activo {
-    background: var(--success-color);
-    color: white;
-}
-
-.badge-inactivo {
-    background: var(--error-color);
-    color: white;
-}
-
-.badge-vip {
-    background: #ffd700;
-    color: #333;
-}
-
-/* Botón de warning para cancelar edición */
-.btn-warning {
-    background: linear-gradient(135deg, var(--warning-color), #d39e00);
-    color: var(--text-white);
-    border: 2px solid var(--warning-color);
-    padding: var(--spacing-sm) var(--spacing-md);
-    border-radius: var(--border-radius);
-    font-weight: 600;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: var(--spacing-xs);
-    transition: all 0.3s ease;
-    cursor: pointer;
-    font-size: 1rem;
-    min-width: 150px;
-    justify-content: center;
-}
-
-.btn-warning:hover {
-    background: linear-gradient(135deg, #d39e00, var(--warning-color));
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
-    text-decoration: none;
-    color: var(--text-white);
-}
 
 /* ================================================
    MODAL DE ÉXITO DE REGISTRO
@@ -1370,4 +1158,49 @@ textarea.input-field {
     height: 100%;
     background: rgba(0, 0, 0, 0.7);
     z-index: 9999;
+}
+
+/* Estilos para mensajes del sistema en registro */
+.mensaje-sistema {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #f8f9fa;
+  color: #333;
+  padding: 16px 32px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  z-index: 9999;
+  font-size: 1rem;
+  min-width: 220px;
+  text-align: center;
+  transition: opacity 0.3s;
+}
+.mensaje-sistema.success {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+.mensaje-sistema.error {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+.mensaje-sistema.info {
+  background: #cce5ff;
+  color: #004085;
+  border: 1px solid #b8daff;
+}
+
+/* Estilos para resumen de descuentos en registro */
+.resumen-descuentos {
+  background: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeeba;
+  border-radius: 8px;
+  padding: 12px 20px;
+  margin: 16px 0;
+  font-size: 0.98rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
 }

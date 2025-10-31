@@ -160,28 +160,28 @@ class GestorReportes {
         container.innerHTML = `
             <div class="dashboard-grid">
                 <div class="grafico-container">
-                    <h3>📈 Ventas por Día</h3>
+                    <h3> Ventas por Día</h3>
                     <div id="grafico-ventas-diarias">
                         ${this.generarGraficoVentasDiarias(datos)}
                     </div>
                 </div>
                 
                 <div class="grafico-container">
-                    <h3>🍽️ Productos Más Vendidos</h3>
+                    <h3> Productos Más Vendidos</h3>
                     <div id="top-productos">
                         ${this.generarTopProductos(datos)}
                     </div>
                 </div>
                 
                 <div class="grafico-container">
-                    <h3>💰 Resumen de Ventas</h3>
+                    <h3> Resumen de Ventas</h3>
                     <div id="resumen-ventas">
                         ${this.generarResumenVentas(datos)}
                     </div>
                 </div>
                 
                 <div class="grafico-container">
-                    <h3>👥 Top Clientes</h3>
+                    <h3> Top Clientes</h3>
                     <div id="top-clientes">
                         ${this.generarTopClientes(datos)}
                     </div>

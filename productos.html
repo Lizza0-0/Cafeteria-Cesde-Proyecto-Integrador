@@ -23,7 +23,7 @@
                 <ul class="nav-list">
                     <li><a href="index.html" class="nav-link">🏠 Inicio</a></li>
                     <li><a href="empleados.html" class="nav-link">👨‍💼 Empleados</a></li>
-                    <li><a href="soporte.html" class="nav-link">🆘 Soporte</a></li>
+                    <li><a href="soporte.html" class="nav-link">🔧 Soporte</a></li>
                     <li>
                         <a href="#" class="nav-link" id="carrito-menu">
                             <span style="font-size:1.5rem;">🛒</span>
@@ -40,10 +40,10 @@
         <!-- Header de la página -->
         <section class="page-header">
             <h1>
-                <span class="title-icon">🍽️</span>
+                <span class="title-icon"></span>
                 Catálogo de Productos
             </h1>
-            <p>Descubre nuestra deliciosa variedad de productos frescos y artesanales</p>
+            <p>Productos frescos y artesanales</p>
         </section>
 
         <div class="container">
@@ -54,7 +54,7 @@
             <div class="container">
                 <div class="admin-header">
                     <h2>
-                        <span class="admin-icon">⚙️</span>
+                        <span class="admin-icon"></span>
                         Administración de Productos
                     </h2>
                     <p class="admin-description">Gestiona el menú de la cafetería: añade, edita o elimina productos</p>
@@ -62,14 +62,12 @@
                 
                 <div class="admin-actions">
                     <button id="btn-agregar-producto" class="btn-admin btn-primary">
-                        ➕ Agregar Nuevo Producto
+                        Agregar Nuevo Producto
                     </button>
                     <button id="btn-gestionar-categorias" class="btn-admin btn-secondary">
-                        🏷️ Gestionar Categorías
+                        Gestionar Categorías
                     </button>
-                    <button id="btn-exportar-menu" class="btn-admin btn-export">
-                        📄 Exportar Menú
-                    </button>
+
                 </div>
             </div>
         </section>
@@ -80,10 +78,7 @@
                 <div class="filters-container">
                     <!-- Filtros de categoría -->
                     <div class="category-filters">
-                        <h3 class="filters-title">
-                            <span class="title-icon">🏷️</span>
-                            Categorías
-                        </h3>
+
                         <div class="category-buttons">
                             <button class="filtro-categoria active" data-categoria="todos">
                                 🍽️ Todos
@@ -101,17 +96,13 @@
                                 🥤 Bebidas
                             </button>
                             <button class="filtro-categoria" data-categoria="postres">
-                                � Postres
+                                🍰 Postres
                             </button>
                         </div>
                     </div>
 
                     <!-- Buscador -->
                     <div class="search-container">
-                        <h3 class="filters-title">
-                            <span class="title-icon">🔍</span>
-                            Buscar
-                        </h3>
                         <div class="search-input-container">
                             <input type="text" id="buscador-productos" 
                                    placeholder="Buscar productos por nombre o descripción..."
@@ -124,7 +115,7 @@
                     <div class="additional-filters">
                         <div class="filter-group">
                             <label for="filtro-precio" class="filter-label">
-                                💰 Rango de precio:
+                                Buscar por rango de precio:
                             </label>
                             <select id="filtro-precio" class="filter-select">
                                 <option value="">Todos los precios</option>
@@ -150,8 +141,8 @@
             <div class="container">
                 <div class="catalog-header">
                     <h2 class="section-title">
-                        <span class="title-icon">🛍️</span>
-                        Nuestros Productos
+                        <span class="title-icon"></span>
+                        Productos disponibles
                     </h2>
                     
                     <!-- Opciones de ordenamiento -->
@@ -239,7 +230,7 @@
     </div>
 
     <!-- Modal de Detalles del Producto -->
-    <div id="modal-detalle-producto" class="modal-overlay">
+    <!-- <div id="modal-detalle-producto" class="modal-overlay">
         <div class="modal-content modal-detalle">
             <div class="modal-header">
                 <h3 id="detalle-titulo">Detalles del Producto</h3>
@@ -294,9 +285,9 @@
             </div>
         </div>
     </div>
-
+-->
     <!-- Modal de Confirmación -->
-    <div id="modal-confirmacion" class="modal-overlay">
+     <!--<div id="modal-confirmacion" class="modal-overlay">
         <div class="modal-content modal-small">
             <div class="modal-header">
                 <h3>Confirmar Acción</h3>
@@ -311,6 +302,7 @@
             </div>
         </div>
     </div>
+    -->
 
     <!-- Modal Gestionar Categorías -->
     <div id="modal-categorias" class="modal-overlay">
@@ -334,16 +326,16 @@
     </div>
 
     <!-- Footer -->
-    <footer class="footer">
+     <footer class="footer">
         <div class="footer-content">
             <div class="footer-section">
+                <h3>Contacto</h3>
+                <p>📞 Soporte: 3008694578</p>
+                <p>📧 Email: equipocesde25@gmail.com</p>
+            </div>
+                        <div class="footer-section">
                 <h3>Cafetería Cesde</h3>
                 <p>El mejor café para estudiantes y profesionales</p>
-            </div>
-            <div class="footer-section">
-                <h3>Contacto</h3>
-                <p>📧 info@cafecesde.com</p>
-                <p>📱 +57 300 123 4567</p>
             </div>
             <div class="footer-section">
                 <h3>Horarios</h3>
@@ -358,7 +350,7 @@
 
     <!-- Scripts consolidados -->
    
-    <script src="js/utils.js"></script>
+    
     <script type="module" src="js/productos.js"></script>
 </body>
 
