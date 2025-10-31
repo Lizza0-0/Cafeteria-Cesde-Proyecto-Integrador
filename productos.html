@@ -94,8 +94,8 @@
                             <button class="filtro-categoria" data-categoria="pasteleria">
                                 🥐 Pastelería
                             </button>
-                            <button class="filtro-categoria" data-categoria="desayunos">
-                                🍳 Desayunos
+                            <button class="filtro-categoria" data-categoria="desayuno">
+                                🍳 Desayuno
                             </button>
                             <button class="filtro-categoria" data-categoria="bebidas">
                                 🥤 Bebidas
@@ -357,9 +357,9 @@
     </footer>
 
     <!-- Scripts consolidados -->
-    <script src="js/global.js"></script>
+   
     <script src="js/utils.js"></script>
-    <script src="js/productos.js"></script>
+    <script type="module" src="js/productos.js"></script>
 </body>
 
 <!-- Modal Carrito -->
@@ -384,13 +384,18 @@
                         <option value="Efectivo">💵 Efectivo</option>
                         <option value="Tarjeta">💳 Tarjeta</option>
                         <option value="Transferencia">🏦 Transferencia</option>
-                    </select>
+                    </select>                    
+                </div>
+                <div>
+                    <label for="efectivo-pago" style="font-weight:bold;color:#8B4513;">Valor Recibido:</label>
+                    <input type="number" id="efectivo-pago" placeholder="0" style="flex:1;padding:8px;border:1px solid #ccc;border-radius:4px;">
                 </div>
             </div>
             <div id="carrito-lista">
                 <!-- Productos seleccionados se muestran aquí -->
             </div>
             <div style="margin-top:1rem;text-align:right;">
+                <span id="carrito-descuento" style="font-weight:bold;font-size:1.2rem;">Descuento: 0%</span>
                 <span id="carrito-total" style="font-weight:bold;font-size:1.2rem;">Total: $0</span>
             </div>
             <div style="margin-top:1rem;text-align:right;">

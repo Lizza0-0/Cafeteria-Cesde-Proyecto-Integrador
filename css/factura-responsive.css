@@ -1175,3 +1175,757 @@ header .nav-container .nav-logo {
         border: 2px solid var(--text-primary);
     }
 }
+
+/* ================================================
+   MODAL DE SELECCIÓN DE FACTURAS - MEJORADO
+   ================================================ */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    backdrop-filter: blur(8px);
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-facturas-contenido {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    max-width: 600px;
+    width: 90%;
+    max-height: 85vh;
+    overflow: hidden;
+    animation: modalSlideIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    display: flex;
+    flex-direction: column;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-100px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal-header {
+    text-align: center;
+    padding: 25px 30px;
+    background: linear-gradient(135deg, #8B4513, #D2691E);
+    color: white;
+    border-radius: 16px 16px 0 0;
+}
+
+.modal-header h3 {
+    color: white !important;
+    font-size: 1.6rem;
+    margin: 0 0 10px 0;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.modal-header p {
+    color: rgba(255, 255, 255, 0.95) !important;
+    font-size: 0.95rem;
+    margin: 0;
+    font-weight: 400;
+}
+
+.facturas-opciones {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 25px 30px;
+    max-height: 450px;
+    overflow-y: auto;
+    background: #f8f9fa;
+}
+
+.factura-opcion {
+    display: flex;
+    align-items: flex-start;
+    padding: 18px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.factura-opcion:hover {
+    border-color: #8B4513;
+    background: rgba(139, 69, 19, 0.03);
+    transform: translateX(8px);
+    box-shadow: 0 4px 12px rgba(139, 69, 19, 0.15);
+}
+
+.factura-opcion input[type="radio"] {
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    border: 2px solid #ddd;
+    border-radius: 50%;
+    margin-right: 15px;
+    margin-top: 2px;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.factura-opcion input[type="radio"]:hover {
+    border-color: #8B4513;
+}
+
+.factura-opcion input[type="radio"]:checked {
+    border-color: #8B4513;
+    background: #8B4513;
+    box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.15);
+}
+
+.factura-opcion input[type="radio"]:checked::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: white;
+}
+
+.factura-opcion label {
+    cursor: pointer;
+    flex-grow: 1;
+    font-weight: 500;
+    color: #333;
+    user-select: none;
+    line-height: 1.5;
+}
+
+.factura-opcion label strong {
+    color: #8B4513;
+    font-size: 1.05rem;
+    display: inline-block;
+    margin-bottom: 4px;
+}
+
+.factura-opcion label small {
+    color: #666;
+    font-size: 0.85rem;
+    display: block;
+    margin-top: 4px;
+}
+
+.factura-opcion input[type="radio"]:checked + label {
+    color: #8B4513;
+    font-weight: 600;
+}
+
+.factura-opcion input[type="radio"]:checked + label strong {
+    font-weight: 700;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    padding: 25px 30px;
+    background: white;
+    border-radius: 0 0 16px 16px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.modal-actions button {
+    padding: 14px 32px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    justify-content: center;
+    max-width: 200px;
+}
+
+.btn-modal-primary {
+    background: #8B4513;
+    color: white;
+    box-shadow: 0 4px 12px rgba(139, 69, 19, 0.3);
+}
+
+.btn-modal-primary:hover {
+    background: #D2691E;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(139, 69, 19, 0.4);
+}
+
+.btn-modal-primary:active {
+    transform: translateY(0);
+}
+
+.btn-modal-secondary {
+    background: white;
+    color: #8B4513;
+    border: 2px solid #8B4513;
+}
+
+.btn-modal-secondary:hover {
+    background: #8B4513;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(139, 69, 19, 0.3);
+}
+
+.btn-modal-secondary:active {
+    transform: translateY(0);
+}
+
+/* Scrollbar personalizado para el modal */
+.facturas-opciones::-webkit-scrollbar {
+    width: 10px;
+}
+
+.facturas-opciones::-webkit-scrollbar-track {
+    background: #f0f0f0;
+    border-radius: 10px;
+    margin: 5px 0;
+}
+
+.facturas-opciones::-webkit-scrollbar-thumb {
+    background: #8B4513;
+    border-radius: 10px;
+    border: 2px solid #f0f0f0;
+}
+
+.facturas-opciones::-webkit-scrollbar-thumb:hover {
+    background: #D2691E;
+}
+
+/* Responsive para modal */
+@media (max-width: 768px) {
+    .modal-facturas-contenido {
+        width: 95%;
+        max-height: 90vh;
+    }
+
+    .modal-header {
+        padding: 20px;
+    }
+
+    .modal-header h3 {
+        font-size: 1.4rem;
+    }
+
+    .facturas-opciones {
+        padding: 20px 15px;
+        max-height: 350px;
+    }
+
+    .factura-opcion {
+        padding: 15px;
+    }
+
+    .modal-actions {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .modal-actions button {
+        width: 100%;
+        max-width: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .modal-header h3 {
+        font-size: 1.2rem;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .factura-opcion label {
+        font-size: 0.9rem;
+    }
+
+    .factura-opcion label small {
+        font-size: 0.8rem;
+    }
+}
+
+/* Fix para el layout de facturación */
+.facturacion-layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 20px;
+    align-items: start;
+}
+
+.factura-principal {
+    width: 100%;
+    position: relative;
+}
+
+.controles-factura {
+    position: sticky;
+    top: 100px;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.controles-grupo {
+    margin-bottom: 20px;
+}
+
+.controles-grupo h4 {
+    color: #8B4513;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.busqueda-factura {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.busqueda-factura input {
+    padding: 10px;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.busqueda-factura input:focus {
+    outline: none;
+    border-color: #8B4513;
+}
+
+/* Responsive para layout */
+@media (max-width: 768px) {
+    .facturacion-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .controles-factura {
+        position: static;
+    }
+}
+/* ================================================
+   ESTILOS PARA IMPRESIÓN DE FACTURA
+   ================================================ */
+
+@media print {
+    /* Ocultar TODO excepto lo necesario */
+    header,
+    .header,
+    nav,
+    .nav-container,
+    footer,
+    .footer,
+    .page-header,
+    .controles-factura,
+    .btn-primary,
+    .btn-secondary,
+    .btn-link,
+    .busqueda-factura,
+    .controles-grupo,
+    .modal-overlay,
+    .acciones-vacio {
+        display: none !important;
+    }
+    
+    /* CRÍTICO: Eliminar TODO el padding y margin del body y html */
+    * {
+        margin: 0;
+        padding: 0;
+    }
+    
+    html,
+    body {
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white !important;
+    }
+    
+    /* Contenedores principales - SIN espaciado extra */
+    .main-content {
+        padding: 0 !important;
+        margin: 0 !important;
+        background: white !important;
+        min-height: auto !important;
+        display: block !important;
+    }
+    
+    .facturacion-container {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+        display: block !important;
+    }
+    
+    .facturacion-layout {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        grid-template-columns: 1fr !important;
+    }
+    
+    .factura-principal {
+        display: block !important;
+        width: 100% !important;
+        position: relative !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    
+    /* Factura content - SIN padding extra */
+    #factura-content {
+        display: block !important;
+        visibility: visible !important;
+        position: relative !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white !important;
+        min-height: auto !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+    
+    /* La factura misma */
+    .factura {
+        page-break-inside: avoid;
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        padding: 10mm !important; /* Solo padding interno */
+        background: white !important;
+        display: block !important;
+        border-radius: 0 !important;
+    }
+    
+    /* Ocultar factura vacía */
+    .factura-vacia {
+        display: none !important;
+    }
+    
+    /* Ajustar tamaños de fuente */
+    .factura h1 {
+        font-size: 1.3rem !important;
+        color: #8B4513 !important;
+        margin: 0 0 5px 0 !important;
+    }
+    
+    .factura h2 {
+        font-size: 1.1rem !important;
+        color: #D2691E !important;
+        margin: 5px 0 !important;
+    }
+    
+    .factura h3 {
+        font-size: 0.95rem !important;
+        color: #8B4513 !important;
+        margin: 0 0 10px 0 !important;
+    }
+    
+    .factura p {
+        font-size: 0.8rem !important;
+        color: #333 !important;
+        margin: 3px 0 !important;
+    }
+    
+    .factura td,
+    .factura th {
+        font-size: 0.8rem !important;
+        color: #333 !important;
+    }
+    
+    /* Eslogan más pequeño */
+    .eslogan-factura {
+        font-size: 0.75rem !important;
+        margin: 2px 0 !important;
+    }
+    
+    /* Logo optimizado */
+    .logo-factura {
+        display: block !important;
+    }
+    
+    .logo-factura img {
+        max-width: 60px !important;
+        height: auto !important;
+        display: block !important;
+    }
+    
+    /* Header de factura - más compacto */
+    .factura-header {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        margin-bottom: 15px !important;
+        border-bottom: 2px solid #8B4513 !important;
+        padding-bottom: 12px !important;
+        page-break-inside: avoid !important;
+    }
+    
+    .empresa-info {
+        display: block !important;
+        flex: 1 !important;
+    }
+    
+    /* Secciones - más compactas */
+    .empresa-detalles,
+    .factura-info {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 12px !important;
+        page-break-inside: avoid !important;
+        margin-bottom: 12px !important;
+    }
+    
+    .empresa-datos,
+    .resolucion-dian,
+    .factura-datos,
+    .cliente-datos {
+        display: block !important;
+        visibility: visible !important;
+    }
+    
+    /* Fondo de secciones */
+    .factura-info {
+        background: #f8f9fa !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        padding: 12px !important;
+        border-radius: 4px !important;
+    }
+    
+    /* Productos */
+    .productos-factura {
+        display: block !important;
+        margin-bottom: 12px !important;
+        page-break-inside: auto !important;
+    }
+    
+    .productos-factura h3 {
+        text-align: center !important;
+        margin-bottom: 10px !important;
+    }
+    
+    /* Tabla de productos - compacta */
+    .tabla-productos {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        margin-bottom: 12px !important;
+        display: table !important;
+        page-break-inside: auto !important;
+    }
+    
+    .tabla-productos thead {
+        display: table-header-group !important;
+    }
+    
+    .tabla-productos tbody {
+        display: table-row-group !important;
+    }
+    
+    .tabla-productos tr {
+        display: table-row !important;
+        page-break-inside: avoid !important;
+    }
+    
+    .tabla-productos th {
+        background-color: #8B4513 !important;
+        color: white !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        padding: 6px !important;
+        font-size: 0.8rem !important;
+        display: table-cell !important;
+        text-align: left !important;
+    }
+    
+    .tabla-productos td {
+        padding: 5px 6px !important;
+        border-bottom: 1px solid #ddd !important;
+        font-size: 0.75rem !important;
+        display: table-cell !important;
+    }
+    
+    .tabla-productos tr:nth-child(even) {
+        background-color: #f8f9fa !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    /* Totales - más compacto */
+    .totales-factura {
+        display: flex !important;
+        justify-content: flex-end !important;
+        margin-bottom: 12px !important;
+        page-break-inside: avoid !important;
+    }
+    
+    .totales-detalle {
+        background: #f8f9fa !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        padding: 12px !important;
+        border-radius: 4px !important;
+        min-width: 220px !important;
+        display: block !important;
+    }
+    
+    .totales-detalle p {
+        margin: 4px 0 !important;
+        font-size: 0.85rem !important;
+    }
+    
+    .total-final {
+        font-size: 1rem !important;
+        color: #8B4513 !important;
+        border-top: 2px solid #8B4513 !important;
+        padding-top: 8px !important;
+        margin-top: 8px !important;
+    }
+    
+    /* Pago info */
+    .pago-info {
+        background: #e3f2fd !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        page-break-inside: avoid !important;
+        padding: 12px !important;
+        border-radius: 4px !important;
+        margin-bottom: 12px !important;
+        display: block !important;
+    }
+    
+    .pago-info h3 {
+        color: #8B4513 !important;
+        margin-bottom: 8px !important;
+    }
+    
+    /* Footer - más compacto */
+    .factura-footer {
+        border-top: 2px solid #D2691E !important;
+        page-break-inside: avoid !important;
+        margin-top: 15px !important;
+        padding-top: 12px !important;
+        text-align: center !important;
+        font-size: 0.7rem !important;
+        color: #666 !important;
+        display: block !important;
+    }
+    
+    .factura-footer p {
+        margin: 2px 0 !important;
+        font-size: 0.7rem !important;
+    }
+    
+    /* Colores en títulos */
+    .empresa-datos h3,
+    .resolucion-dian h3,
+    .factura-datos h3,
+    .cliente-datos h3,
+    .productos-factura h3,
+    .pago-info h3 {
+        color: #8B4513 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        border-bottom: 1px solid #D2691E !important;
+        padding-bottom: 4px !important;
+    }
+    
+    /* Configuración de página - MUY IMPORTANTE */
+    @page {
+        size: letter;
+        margin: 12mm 10mm; /* Márgenes pequeños */
+    }
+    
+    @page :first {
+        margin-top: 0mm; /* Sin margen superior en primera página */
+    }
+    
+    /* Evitar saltos de página problemáticos */
+    .empresa-detalles,
+    .factura-info,
+    .totales-factura,
+    .pago-info,
+    .factura-footer,
+    .factura-header {
+        page-break-inside: avoid !important;
+    }
+    
+    /* Permitir salto solo en tabla de productos si es necesario */
+    .productos-factura {
+        page-break-after: auto !important;
+    }
+    
+    /* Facturas largas - reducir más */
+    .factura.factura-larga {
+        padding: 8mm !important;
+    }
+    
+    .factura-larga .empresa-detalles,
+    .factura-larga .factura-info,
+    .factura-larga .productos-factura {
+        margin-bottom: 10px !important;
+    }
+    
+    .factura-larga .tabla-productos th,
+    .factura-larga .tabla-productos td {
+        padding: 4px !important;
+        font-size: 0.7rem !important;
+    }
+    
+    .factura-larga h1 {
+        font-size: 1.1rem !important;
+    }
+    
+    .factura-larga h2 {
+        font-size: 1rem !important;
+    }
+    
+    .factura-larga h3 {
+        font-size: 0.85rem !important;
+    }
+    
+    .factura-larga p {
+        font-size: 0.75rem !important;
+    }
+}

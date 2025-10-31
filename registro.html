@@ -41,26 +41,7 @@
             <p>Únete a nuestra comunidad y disfruta de beneficios exclusivos</p>
         </section>
 
-        <div class="container">
-        <!-- Panel de Búsqueda de Clientes -->
-        <section class="panel-busqueda">
-            <div class="busqueda-header">
-                <h3>🔍 Buscar Cliente Existente</h3>
-                <button id="btn-toggle-busqueda" class="btn btn-secondary">
-                    👁️ Mostrar/Ocultar Búsqueda
-                </button>
-            </div>
-            <div id="busqueda-container" class="busqueda-container" style="display: none;">
-                <div class="busqueda-formulario">
-                    <div class="input-group">
-                        <input type="text" id="buscar-cliente" placeholder="Buscar por nombre, documento o email...">
-                        <button id="btn-buscar" class="btn btn-primary">🔍 Buscar</button>
-                    </div>
-                </div>
-                <div id="resultados-busqueda" class="resultados-busqueda">
-                    <!-- Los resultados aparecerán aquí -->
-                </div>
-            </div>
+        
         </section>
 
         <!-- Panel de estadísticas -->
@@ -316,36 +297,9 @@
         </div>
     </footer>
 
-    <!-- Scripts -->
-    <script src="js/registro.js"></script>
-    <script>
-        // Navegación móvil
-        document.getElementById('nav-toggle').addEventListener('click', function() {
-            const navMenu = document.getElementById('nav-menu');
-            navMenu.classList.toggle('active');
-        });
-
-        // Cerrar menú al hacer clic en un enlace (móvil)
-        document.querySelectorAll('.nav-link').forEach(link => {
-            link.addEventListener('click', () => {
-                document.getElementById('nav-menu').classList.remove('active');
-            });
-        });
-
-        // Scroll suave para enlaces internos
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-    </script>
-    <script src="js/global.js"></script>
+    
+    <script type="module" src="js/registro.js"></script>
+    
+   
 </body>
 </html>
